@@ -1,0 +1,1241 @@
+{
+ "envelope": {
+  "schema_version": "1.0",
+  "nidra_version": "0.1.0",
+  "dataset": "ucddb",
+  "data_source": "physionet",
+  "protocol": "E1",
+  "git_commit": "3af08b0cd8f078725e447467e78b49d69bb7e48a",
+  "git_dirty": true,
+  "seed": 20261204,
+  "config_hash": "3ad70f37997fd938f3d24b2957874e56f262b2a6a435a721f41020af0732fe16",
+  "config_path": "configs/default.yaml",
+  "created_utc": "2026-12-03T16:42:15Z",
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "pandas": "3.0.5",
+   "lightgbm": "4.7.0",
+   "neurokit2": "0.3.0",
+   "wfdb": "5.15.0",
+   "matplotlib": "3.11.2",
+   "pyyaml": "6.0.3"
+  }
+ },
+ "payload": {
+  "mapping": {
+   "a": 2.0832886383848845,
+   "b": -28.053406611711836,
+   "source": "apnea-ecg-doc-ahi",
+   "n_pairs": 70
+  },
+  "n_records": 25,
+  "n_scored": 25,
+  "n_insufficient": 0,
+  "threshold": 0.4104575163398692,
+  "per_record": [
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb002",
+    "protocol": "E1",
+    "ahi_ref": 23.732057416267946,
+    "ahi_ref_sleep_only": 22.392344497607656,
+    "tst_h": 5.225,
+    "n_events_ref": 124.0,
+    "ami_ref": 17.647058823529413,
+    "ami_hat": 24.705882352941178,
+    "ahi_hat": 23.416077395444134,
+    "coverage": 1.0,
+    "analysable_h": 6.233333333333333,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 19.36479261913073,
+    "severity_ref": "moderate",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.7540106951871658
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb003",
+    "protocol": "E1",
+    "ahi_ref": 51.26050420168067,
+    "ahi_ref_sleep_only": 50.252100840336134,
+    "tst_h": 5.95,
+    "n_events_ref": 305.0,
+    "ami_ref": 29.387755102040817,
+    "ami_hat": 22.72108843537415,
+    "ahi_hat": 19.28117877744132,
+    "coverage": 1.0,
+    "analysable_h": 7.35,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 15.271716704805852,
+    "severity_ref": "severe",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.780045351473923
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb005",
+    "protocol": "E1",
+    "ahi_ref": 13.23017408123791,
+    "ahi_ref_sleep_only": 11.60541586073501,
+    "tst_h": 4.308333333333334,
+    "n_events_ref": 57.0,
+    "ami_ref": 9.152542372881355,
+    "ami_hat": 27.579462102689487,
+    "ahi_hat": 29.40257343958767,
+    "coverage": 0.9903147699757869,
+    "analysable_h": 6.816666666666666,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 23.145075430943525,
+    "severity_ref": "mild",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.5183374083129584
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb006",
+    "protocol": "E1",
+    "ahi_ref": 31.340782122905026,
+    "ahi_ref_sleep_only": 29.497206703910614,
+    "tst_h": 5.966666666666667,
+    "n_events_ref": 187.0,
+    "ami_ref": 18.564356435643564,
+    "ami_hat": 29.3717277486911,
+    "ahi_hat": 33.136380096870376,
+    "coverage": 0.9455445544554455,
+    "analysable_h": 6.366666666666666,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 24.428272410661908,
+    "severity_ref": "severe",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.5968586387434555
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb007",
+    "protocol": "E1",
+    "ahi_ref": 12.016460905349794,
+    "ahi_ref_sleep_only": 11.687242798353909,
+    "tst_h": 6.075,
+    "n_events_ref": 73.0,
+    "ami_ref": 11.970443349753694,
+    "ami_hat": 20.098522167487683,
+    "ahi_hat": 13.817616268141997,
+    "coverage": 1.0,
+    "analysable_h": 6.766666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 14.729824842617969,
+    "severity_ref": "mild",
+    "severity_hat": "mild",
+    "minute_accuracy": 0.6921182266009852
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb008",
+    "protocol": "E1",
+    "ahi_ref": 4.615384615384616,
+    "ahi_ref_sleep_only": 4.372469635627531,
+    "tst_h": 4.116666666666666,
+    "n_events_ref": 19.0,
+    "ami_ref": 3.28125,
+    "ami_hat": 37.674418604651166,
+    "ahi_hat": 50.43328162511405,
+    "coverage": 0.8958333333333334,
+    "analysable_h": 5.733333333333333,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 36.09379134117094,
+    "severity_ref": "normal",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.39825581395348836
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb009",
+    "protocol": "E1",
+    "ahi_ref": 12.408163265306122,
+    "ahi_ref_sleep_only": 10.448979591836734,
+    "tst_h": 6.125,
+    "n_events_ref": 76.0,
+    "ami_ref": 10.0,
+    "ami_hat": 22.07792207792208,
+    "ahi_hat": 17.94127761237003,
+    "coverage": 1.0,
+    "analysable_h": 7.7,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 16.98192483525672,
+    "severity_ref": "mild",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.6774891774891775
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb010",
+    "protocol": "E1",
+    "ahi_ref": 33.565426170468186,
+    "ahi_ref_sleep_only": 33.27731092436975,
+    "tst_h": 6.941666666666666,
+    "n_events_ref": 233.0,
+    "ami_ref": 20.264900662251655,
+    "ami_hat": 21.192052980132452,
+    "ahi_hat": 16.095756585848633,
+    "coverage": 1.0,
+    "analysable_h": 7.55,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 14.39433232416582,
+    "severity_ref": "severe",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.6401766004415012
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb011",
+    "protocol": "E1",
+    "ahi_ref": 7.720588235294118,
+    "ahi_ref_sleep_only": 6.61764705882353,
+    "tst_h": 4.533333333333333,
+    "n_events_ref": 35.0,
+    "ami_ref": 5.333333333333333,
+    "ami_hat": 41.86666666666667,
+    "ahi_hat": 59.166944382002,
+    "coverage": 1.0,
+    "analysable_h": 7.5,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 42.298479722645055,
+    "severity_ref": "mild",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.37333333333333335
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb012",
+    "protocol": "E1",
+    "ahi_ref": 24.653061224489797,
+    "ahi_ref_sleep_only": 22.53061224489796,
+    "tst_h": 6.125,
+    "n_events_ref": 151.0,
+    "ami_ref": 20.97222222222222,
+    "ami_hat": 26.11111111111111,
+    "ahi_hat": 26.343574501671263,
+    "coverage": 1.0,
+    "analysable_h": 7.2,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 20.95937408685677,
+    "severity_ref": "moderate",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.7893518518518519
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb013",
+    "protocol": "E1",
+    "ahi_ref": 15.789473684210527,
+    "ahi_ref_sleep_only": 15.060728744939272,
+    "tst_h": 4.116666666666666,
+    "n_events_ref": 65.0,
+    "ami_ref": 10.37037037037037,
+    "ami_hat": 18.233766233766232,
+    "ahi_hat": 9.932791418059303,
+    "coverage": 0.9506172839506173,
+    "analysable_h": 6.416666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 12.124359476497288,
+    "severity_ref": "moderate",
+    "severity_hat": "mild",
+    "minute_accuracy": 0.7480519480519481
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb014",
+    "protocol": "E1",
+    "ahi_ref": 35.86206896551724,
+    "ahi_ref_sleep_only": 34.48275862068965,
+    "tst_h": 5.075,
+    "n_events_ref": 182.0,
+    "ami_ref": 28.992248062015502,
+    "ami_hat": 34.10852713178294,
+    "ahi_hat": 43.004500433974144,
+    "coverage": 1.0,
+    "analysable_h": 6.45,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 29.58970875037347,
+    "severity_ref": "severe",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.6666666666666666
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb015",
+    "protocol": "E1",
+    "ahi_ref": 6.271186440677965,
+    "ahi_ref_sleep_only": 6.271186440677965,
+    "tst_h": 5.9,
+    "n_events_ref": 37.0,
+    "ami_ref": 5.633187772925764,
+    "ami_hat": 19.290465631929045,
+    "ahi_hat": 12.134201268440037,
+    "coverage": 0.9847161572052402,
+    "analysable_h": 7.516666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 14.3117088075488,
+    "severity_ref": "mild",
+    "severity_hat": "mild",
+    "minute_accuracy": 0.6718403547671841
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb017",
+    "protocol": "E1",
+    "ahi_ref": 11.895043731778426,
+    "ahi_ref_sleep_only": 11.370262390670554,
+    "tst_h": 5.716666666666667,
+    "n_events_ref": 68.0,
+    "ami_ref": 9.898477157360407,
+    "ami_hat": 22.081218274111677,
+    "ahi_hat": 17.94814454044171,
+    "coverage": 1.0,
+    "analysable_h": 6.566666666666666,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 17.020228632432133,
+    "severity_ref": "mild",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.7157360406091371
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb018",
+    "protocol": "E1",
+    "ahi_ref": 2.1862348178137654,
+    "ahi_ref_sleep_only": 1.2145748987854252,
+    "tst_h": 4.116666666666666,
+    "n_events_ref": 9.0,
+    "ami_ref": 1.3138686131386863,
+    "ami_hat": 21.440443213296398,
+    "ahi_hat": 16.613225136484857,
+    "coverage": 0.878345498783455,
+    "analysable_h": 6.016666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 16.990849387220937,
+    "severity_ref": "normal",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.6509695290858726
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb019",
+    "protocol": "E1",
+    "ahi_ref": 15.979513444302176,
+    "ahi_ref_sleep_only": 15.057618437900127,
+    "tst_h": 6.508333333333334,
+    "n_events_ref": 104.0,
+    "ami_ref": 12.95774647887324,
+    "ami_hat": 28.094117647058823,
+    "ahi_hat": 30.474749487854098,
+    "coverage": 0.9976525821596244,
+    "analysable_h": 7.083333333333333,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 23.611265330553593,
+    "severity_ref": "moderate",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.7011764705882353
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb020",
+    "protocol": "E1",
+    "ahi_ref": 15.025728987993139,
+    "ahi_ref_sleep_only": 14.408233276157805,
+    "tst_h": 4.858333333333333,
+    "n_events_ref": 73.0,
+    "ami_ref": 10.851063829787234,
+    "ami_hat": 39.94652406417112,
+    "ahi_hat": 55.16673311414425,
+    "coverage": 0.9946808510638298,
+    "analysable_h": 6.233333333333333,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 38.469989755260016,
+    "severity_ref": "moderate",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.446524064171123
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb021",
+    "protocol": "E1",
+    "ahi_ref": 12.85140562248996,
+    "ahi_ref_sleep_only": 12.369477911646587,
+    "tst_h": 6.225,
+    "n_events_ref": 80.0,
+    "ami_ref": 11.447368421052632,
+    "ami_hat": 23.946784922394677,
+    "ahi_hat": 21.834658342959457,
+    "coverage": 0.9890350877192983,
+    "analysable_h": 7.516666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 19.073436750597295,
+    "severity_ref": "mild",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.6297117516629712
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb022",
+    "protocol": "E1",
+    "ahi_ref": 7.0434782608695645,
+    "ahi_ref_sleep_only": 6.260869565217391,
+    "tst_h": 3.8333333333333335,
+    "n_events_ref": 27.0,
+    "ami_ref": 5.025380710659898,
+    "ami_hat": 21.692307692307693,
+    "ahi_hat": 17.137931544021818,
+    "coverage": 0.9898477157360406,
+    "analysable_h": 6.5,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 16.918056560598764,
+    "severity_ref": "mild",
+    "severity_hat": "moderate",
+    "minute_accuracy": 0.6461538461538462
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb023",
+    "protocol": "E1",
+    "ahi_ref": 39.58549222797927,
+    "ahi_ref_sleep_only": 36.891191709844556,
+    "tst_h": 4.825,
+    "n_events_ref": 191.0,
+    "ami_ref": 21.069767441860463,
+    "ami_hat": 48.722891566265055,
+    "ahi_hat": 73.45043981754687,
+    "coverage": 0.9651162790697675,
+    "analysable_h": 6.916666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 47.66630708147423,
+    "severity_ref": "severe",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.4795180722891566
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb024",
+    "protocol": "E1",
+    "ahi_ref": 24.672897196261683,
+    "ahi_ref_sleep_only": 22.750333778371164,
+    "tst_h": 6.241666666666666,
+    "n_events_ref": 154.0,
+    "ami_ref": 20.088105726872246,
+    "ami_hat": 42.68722466960352,
+    "ahi_hat": 60.876403546656135,
+    "coverage": 1.0,
+    "analysable_h": 7.566666666666666,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 41.35859053967666,
+    "severity_ref": "moderate",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.5484581497797357
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb025",
+    "protocol": "E1",
+    "ahi_ref": 94.81751824817519,
+    "ahi_ref_sleep_only": 81.24087591240877,
+    "tst_h": 4.566666666666666,
+    "n_events_ref": 433.0,
+    "ami_ref": 52.732394366197184,
+    "ami_hat": 51.2112676056338,
+    "ahi_hat": 78.63444534839294,
+    "coverage": 1.0,
+    "analysable_h": 5.916666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 32.685089203300095,
+    "severity_ref": "severe",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.8225352112676056
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb026",
+    "protocol": "E1",
+    "ahi_ref": 13.884297520661157,
+    "ahi_ref_sleep_only": 13.884297520661157,
+    "tst_h": 6.05,
+    "n_events_ref": 84.0,
+    "ami_ref": 12.744630071599046,
+    "ami_hat": 20.048076923076923,
+    "ahi_hat": 13.712524263600514,
+    "coverage": 0.9928400954653938,
+    "analysable_h": 6.933333333333334,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 14.512824295176166,
+    "severity_ref": "mild",
+    "severity_hat": "mild",
+    "minute_accuracy": 0.6875
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb027",
+    "protocol": "E1",
+    "ahi_ref": 55.30026109660574,
+    "ahi_ref_sleep_only": 54.04699738903394,
+    "tst_h": 6.383333333333334,
+    "n_events_ref": 353.0,
+    "ami_ref": 29.192825112107624,
+    "ami_hat": 32.764044943820224,
+    "ahi_hat": 40.203555967280565,
+    "coverage": 0.9977578475336323,
+    "analysable_h": 7.416666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 27.146889517133424,
+    "severity_ref": "severe",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.6449438202247191
+   },
+   {
+    "dataset": "ucddb",
+    "record_id": "ucddb028",
+    "protocol": "E1",
+    "ahi_ref": 48.1947261663286,
+    "ahi_ref_sleep_only": 36.267748478701826,
+    "tst_h": 4.108333333333333,
+    "n_events_ref": 198.0,
+    "ami_ref": 28.088642659279778,
+    "ami_hat": 33.2409972299169,
+    "ahi_hat": 41.197185245957456,
+    "coverage": 1.0,
+    "analysable_h": 6.016666666666667,
+    "status": "ok",
+    "status_reason": "",
+    "ahi_hat_recal": 28.001111126573242,
+    "severity_ref": "severe",
+    "severity_hat": "severe",
+    "minute_accuracy": 0.5872576177285319
+   }
+  ],
+  "mae": {
+   "point": 15.823828820600134,
+   "lo": 10.71446108246132,
+   "hi": 21.477718139348546,
+   "B": 2000,
+   "n_nan": 0,
+   "n_clusters": 25,
+   "method": "cluster-percentile"
+  },
+  "bland_altman": {
+   "bias": {
+    "point": 8.298168860410282,
+    "lo": 0.8733805822311178,
+    "hi": 16.07673414635548,
+    "B": 2000,
+    "n_nan": 0,
+    "n_clusters": 25,
+    "method": "cluster-percentile"
+   },
+   "sd": 20.431567204659817,
+   "loa_lo": -31.747702860722956,
+   "loa_hi": 48.344040581543524,
+   "prop_bias_slope": -0.06027112137718099,
+   "prop_bias_p": 0.8034350775204812,
+   "n": 25
+  },
+  "severity": {
+   "labels": [
+    "normal",
+    "mild",
+    "moderate",
+    "severe"
+   ],
+   "confusion": [
+    [
+     0,
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     3,
+     5,
+     1
+    ],
+    [
+     0,
+     1,
+     2,
+     3
+    ],
+    [
+     0,
+     0,
+     2,
+     6
+    ]
+   ],
+   "kappa_linear": {
+    "point": 0.2924528301886792,
+    "lo": 0.06141818337230674,
+    "hi": 0.5378538350013371,
+    "B": 2000,
+    "n_nan": 0,
+    "n_clusters": 25,
+    "method": "cluster-percentile"
+   },
+   "exact_agreement": 0.44,
+   "at5": {
+    "tp": 23,
+    "fn": 0,
+    "fp": 2,
+    "tn": 0,
+    "sensitivity": 1.0,
+    "specificity": 0.0
+   }
+  },
+  "screen15": {
+   "tp": 13,
+   "fn": 1,
+   "fp": 8,
+   "tn": 3,
+   "sensitivity": {
+    "point": 0.9285714285714286,
+    "lo": 0.7692307692307693,
+    "hi": 1.0,
+    "B": 2000,
+    "n_nan": 0,
+    "n_clusters": 25,
+    "method": "cluster-percentile"
+   },
+   "specificity": {
+    "point": 0.2727272727272727,
+    "lo": 0.0,
+    "hi": 0.5714285714285714,
+    "B": 2000,
+    "n_nan": 0,
+    "n_clusters": 25,
+    "method": "cluster-percentile"
+   }
+  },
+  "mae_recal": {
+   "point": 14.973861481476938,
+   "lo": 10.145058703791536,
+   "hi": 20.966938344953792,
+   "B": 2000,
+   "n_nan": 0,
+   "n_clusters": 25,
+   "method": "cluster-percentile"
+  },
+  "minute_metrics": {
+   "n_repeats": 1,
+   "ci_from": "repeat0",
+   "n_minutes_labelled": 10391,
+   "n_clusters": 25,
+   "metrics": {
+    "exclude": {
+     "auroc": {
+      "point": 0.7237298493833221,
+      "lo": 0.6825397095030714,
+      "hi": 0.7613560288655218,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.7237298493833221
+      ]
+     },
+     "accuracy": {
+      "point": 0.6350200645982187,
+      "lo": 0.5908445644627868,
+      "hi": 0.6773267628272123,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.6350200645982187
+      ]
+     },
+     "sensitivity": {
+      "point": 0.7195253505933118,
+      "lo": 0.6572596808452699,
+      "hi": 0.7780249841665616,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.7195253505933118
+      ]
+     },
+     "specificity": {
+      "point": 0.6034158149542765,
+      "lo": 0.5378714057183487,
+      "hi": 0.6604830073309191,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.6034158149542765
+      ]
+     },
+     "brier": {
+      "point": 0.1965799903319976,
+      "lo": 0.1808185095453448,
+      "hi": 0.2138212993470908,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.1965799903319976
+      ]
+     },
+     "ece": {
+      "point": 0.1308773928918779,
+      "lo": 0.07866694225477003,
+      "hi": 0.18546256249237583,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.1308773928918779
+      ]
+     },
+     "coverage": {
+      "point": 0.983254739678568,
+      "lo": 0.9689228578795543,
+      "hi": 0.9939308399783683,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.983254739678568
+      ]
+     }
+    },
+    "as_negative": {
+     "auroc": {
+      "point": 0.730046670172718,
+      "lo": 0.6902896295605502,
+      "hi": 0.7667108676806696,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.730046670172718
+      ]
+     },
+     "accuracy": {
+      "point": 0.6411317486286209,
+      "lo": 0.5982414203805069,
+      "hi": 0.6811265557683706,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.6411317486286209
+      ]
+     },
+     "sensitivity": {
+      "point": 0.7195253505933118,
+      "lo": 0.6572596808452699,
+      "hi": 0.7780249841665616,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.7195253505933118
+      ]
+     },
+     "specificity": {
+      "point": 0.6124835742444152,
+      "lo": 0.5504253661824838,
+      "hi": 0.6681151872584707,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.6124835742444152
+      ]
+     },
+     "brier": {
+      "point": 0.19328820721990372,
+      "lo": 0.17752095985515234,
+      "hi": 0.20975717439616293,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.19328820721990372
+      ]
+     },
+     "ece": {
+      "point": 0.12868581687771305,
+      "lo": 0.07777130214731934,
+      "hi": 0.18132222384253224,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.12868581687771305
+      ]
+     },
+     "coverage": {
+      "point": 0.983254739678568,
+      "lo": 0.9689228578795543,
+      "hi": 0.9939308399783683,
+      "B": 2000,
+      "n_nan": 0,
+      "n_clusters": 25,
+      "method": "cluster-percentile",
+      "per_repeat": [
+       0.983254739678568
+      ]
+     }
+    }
+   },
+   "threshold": {
+    "mean": 0.4104575163398692,
+    "min": 0.4104575163398692,
+    "max": 0.4104575163398692
+   },
+   "reliability": {
+    "bin_lo": [
+     0.0,
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9
+    ],
+    "bin_hi": [
+     0.1,
+     0.2,
+     0.3,
+     0.4,
+     0.5,
+     0.6,
+     0.7,
+     0.8,
+     0.9,
+     1.0
+    ],
+    "mean_pred": [
+     0.06139216124498778,
+     0.161707107347645,
+     0.23861568024558705,
+     0.32963835824634236,
+     0.4518378748433883,
+     0.5715199680534322,
+     0.6451836740431837,
+     0.7613146379232694,
+     0.8460661156331414,
+     0.9142543535683603
+    ],
+    "frac_pos": [
+     0.08267716535433071,
+     0.12330623306233063,
+     0.175787728026534,
+     0.21995192307692307,
+     0.28465487735310896,
+     0.3498789346246973,
+     0.4150537634408602,
+     0.5296167247386759,
+     0.5897435897435898,
+     0.6977611940298507
+    ],
+    "count": [
+     1524,
+     1476,
+     603,
+     1664,
+     1753,
+     826,
+     930,
+     861,
+     312,
+     268
+    ],
+    "ece": 0.1308773928918779
+   },
+   "risk_coverage": {
+    "sqi_cut": [
+     0.0,
+     0.05,
+     0.1,
+     0.15000000000000002,
+     0.2,
+     0.25,
+     0.30000000000000004,
+     0.35000000000000003,
+     0.4,
+     0.45,
+     0.5,
+     0.55,
+     0.6000000000000001,
+     0.65,
+     0.7000000000000001,
+     0.75,
+     0.8,
+     0.8500000000000001,
+     0.9,
+     0.9500000000000001,
+     1.0
+    ],
+    "coverage": [
+     1.0,
+     0.987392936194784,
+     0.9869117505533634,
+     0.9867192762967953,
+     0.9863343277836589,
+     0.9860456163988066,
+     0.9854681936291021,
+     0.9852757193725339,
+     0.9852757193725339,
+     0.9849870079876817,
+     0.9846982966028294,
+     0.984313348089693,
+     0.9841208738331249,
+     0.9835434510634202,
+     0.983254739678568,
+     0.982196131267443,
+     0.980175151573477,
+     0.9741122124915792,
+     0.9566932922721586,
+     0.9054951400250216,
+     0.7897218746992589
+    ],
+    "error": [
+     0.36271773650274275,
+     0.365009746588694,
+     0.3650901999024866,
+     0.365063883741344,
+     0.3650112206068885,
+     0.36502049580324025,
+     0.36484375,
+     0.36491502246532526,
+     0.36491502246532526,
+     0.36492427943331707,
+     0.3649335418295543,
+     0.3650762612436449,
+     0.3651476628202621,
+     0.36497064579256355,
+     0.3649799354017813,
+     0.3646874387615129,
+     0.364752086401571,
+     0.36445366528354084,
+     0.3627401669852127,
+     0.3624189605696674,
+     0.35985864001949797
+    ]
+   },
+   "per_record": [
+    {
+     "record_id": "ucddb002",
+     "group": "ucddb002",
+     "n_minutes": 374,
+     "coverage": 1.0,
+     "minute_accuracy": 0.7540106951871658,
+     "ami_ref": 17.647058823529413,
+     "ami_hat": 24.705882352941178
+    },
+    {
+     "record_id": "ucddb003",
+     "group": "ucddb003",
+     "n_minutes": 441,
+     "coverage": 1.0,
+     "minute_accuracy": 0.780045351473923,
+     "ami_ref": 29.387755102040817,
+     "ami_hat": 22.72108843537415
+    },
+    {
+     "record_id": "ucddb005",
+     "group": "ucddb005",
+     "n_minutes": 413,
+     "coverage": 0.9903147699757869,
+     "minute_accuracy": 0.5183374083129584,
+     "ami_ref": 9.152542372881355,
+     "ami_hat": 27.579462102689487
+    },
+    {
+     "record_id": "ucddb006",
+     "group": "ucddb006",
+     "n_minutes": 404,
+     "coverage": 0.9455445544554455,
+     "minute_accuracy": 0.5968586387434555,
+     "ami_ref": 18.564356435643564,
+     "ami_hat": 29.3717277486911
+    },
+    {
+     "record_id": "ucddb007",
+     "group": "ucddb007",
+     "n_minutes": 406,
+     "coverage": 1.0,
+     "minute_accuracy": 0.6921182266009852,
+     "ami_ref": 11.970443349753694,
+     "ami_hat": 20.098522167487683
+    },
+    {
+     "record_id": "ucddb008",
+     "group": "ucddb008",
+     "n_minutes": 384,
+     "coverage": 0.8958333333333334,
+     "minute_accuracy": 0.39825581395348836,
+     "ami_ref": 3.28125,
+     "ami_hat": 37.674418604651166
+    },
+    {
+     "record_id": "ucddb009",
+     "group": "ucddb009",
+     "n_minutes": 462,
+     "coverage": 1.0,
+     "minute_accuracy": 0.6774891774891775,
+     "ami_ref": 10.0,
+     "ami_hat": 22.07792207792208
+    },
+    {
+     "record_id": "ucddb010",
+     "group": "ucddb010",
+     "n_minutes": 453,
+     "coverage": 1.0,
+     "minute_accuracy": 0.6401766004415012,
+     "ami_ref": 20.264900662251655,
+     "ami_hat": 21.192052980132452
+    },
+    {
+     "record_id": "ucddb011",
+     "group": "ucddb011",
+     "n_minutes": 450,
+     "coverage": 1.0,
+     "minute_accuracy": 0.37333333333333335,
+     "ami_ref": 5.333333333333333,
+     "ami_hat": 41.86666666666667
+    },
+    {
+     "record_id": "ucddb012",
+     "group": "ucddb012",
+     "n_minutes": 432,
+     "coverage": 1.0,
+     "minute_accuracy": 0.7893518518518519,
+     "ami_ref": 20.97222222222222,
+     "ami_hat": 26.11111111111111
+    },
+    {
+     "record_id": "ucddb013",
+     "group": "ucddb013",
+     "n_minutes": 405,
+     "coverage": 0.9506172839506173,
+     "minute_accuracy": 0.7480519480519481,
+     "ami_ref": 10.37037037037037,
+     "ami_hat": 18.233766233766232
+    },
+    {
+     "record_id": "ucddb014",
+     "group": "ucddb014",
+     "n_minutes": 387,
+     "coverage": 1.0,
+     "minute_accuracy": 0.6666666666666666,
+     "ami_ref": 28.992248062015502,
+     "ami_hat": 34.10852713178294
+    },
+    {
+     "record_id": "ucddb015",
+     "group": "ucddb015",
+     "n_minutes": 458,
+     "coverage": 0.9847161572052402,
+     "minute_accuracy": 0.6718403547671841,
+     "ami_ref": 5.633187772925764,
+     "ami_hat": 19.290465631929045
+    },
+    {
+     "record_id": "ucddb017",
+     "group": "ucddb017",
+     "n_minutes": 394,
+     "coverage": 1.0,
+     "minute_accuracy": 0.7157360406091371,
+     "ami_ref": 9.898477157360407,
+     "ami_hat": 22.081218274111677
+    },
+    {
+     "record_id": "ucddb018",
+     "group": "ucddb018",
+     "n_minutes": 411,
+     "coverage": 0.878345498783455,
+     "minute_accuracy": 0.6509695290858726,
+     "ami_ref": 1.3138686131386863,
+     "ami_hat": 21.440443213296398
+    },
+    {
+     "record_id": "ucddb019",
+     "group": "ucddb019",
+     "n_minutes": 426,
+     "coverage": 0.9976525821596244,
+     "minute_accuracy": 0.7011764705882353,
+     "ami_ref": 12.95774647887324,
+     "ami_hat": 28.094117647058823
+    },
+    {
+     "record_id": "ucddb020",
+     "group": "ucddb020",
+     "n_minutes": 376,
+     "coverage": 0.9946808510638298,
+     "minute_accuracy": 0.446524064171123,
+     "ami_ref": 10.851063829787234,
+     "ami_hat": 39.94652406417112
+    },
+    {
+     "record_id": "ucddb021",
+     "group": "ucddb021",
+     "n_minutes": 456,
+     "coverage": 0.9890350877192983,
+     "minute_accuracy": 0.6297117516629712,
+     "ami_ref": 11.447368421052632,
+     "ami_hat": 23.946784922394677
+    },
+    {
+     "record_id": "ucddb022",
+     "group": "ucddb022",
+     "n_minutes": 394,
+     "coverage": 0.9898477157360406,
+     "minute_accuracy": 0.6461538461538462,
+     "ami_ref": 5.025380710659898,
+     "ami_hat": 21.692307692307693
+    },
+    {
+     "record_id": "ucddb023",
+     "group": "ucddb023",
+     "n_minutes": 430,
+     "coverage": 0.9651162790697675,
+     "minute_accuracy": 0.4795180722891566,
+     "ami_ref": 21.069767441860463,
+     "ami_hat": 48.722891566265055
+    },
+    {
+     "record_id": "ucddb024",
+     "group": "ucddb024",
+     "n_minutes": 454,
+     "coverage": 1.0,
+     "minute_accuracy": 0.5484581497797357,
+     "ami_ref": 20.088105726872246,
+     "ami_hat": 42.68722466960352
+    },
+    {
+     "record_id": "ucddb025",
+     "group": "ucddb025",
+     "n_minutes": 355,
+     "coverage": 1.0,
+     "minute_accuracy": 0.8225352112676056,
+     "ami_ref": 52.732394366197184,
+     "ami_hat": 51.2112676056338
+    },
+    {
+     "record_id": "ucddb026",
+     "group": "ucddb026",
+     "n_minutes": 419,
+     "coverage": 0.9928400954653938,
+     "minute_accuracy": 0.6875,
+     "ami_ref": 12.744630071599046,
+     "ami_hat": 20.048076923076923
+    },
+    {
+     "record_id": "ucddb027",
+     "group": "ucddb027",
+     "n_minutes": 446,
+     "coverage": 0.9977578475336323,
+     "minute_accuracy": 0.6449438202247191,
+     "ami_ref": 29.192825112107624,
+     "ami_hat": 32.764044943820224
+    },
+    {
+     "record_id": "ucddb028",
+     "group": "ucddb028",
+     "n_minutes": 361,
+     "coverage": 1.0,
+     "minute_accuracy": 0.5872576177285319,
+     "ami_ref": 28.088642659279778,
+     "ami_hat": 33.2409972299169
+    }
+   ]
+  },
+  "sensitivity_sleep_only": {
+   "mae": {
+    "point": 15.876071314814086,
+    "lo": 10.633757145090911,
+    "hi": 21.689932540866618,
+    "B": 2000,
+    "n_nan": 0,
+    "n_clusters": 25,
+    "method": "cluster-percentile"
+   },
+   "screen15": {
+    "tp": 12,
+    "fn": 1,
+    "fp": 9,
+    "tn": 3,
+    "sensitivity": {
+     "point": 0.9230769230769231,
+     "lo": 0.75,
+     "hi": 1.0,
+     "B": 2000,
+     "n_nan": 0,
+     "n_clusters": 25,
+     "method": "cluster-percentile"
+    },
+    "specificity": {
+     "point": 0.25,
+     "lo": 0.0,
+     "hi": 0.5,
+     "B": 2000,
+     "n_nan": 0,
+     "n_clusters": 25,
+     "method": "cluster-percentile"
+    }
+   }
+  },
+  "criteria": {
+   "C2": {
+    "text": "E1 sensitivity for AHI >= 15 point estimate >= 0.85 with specificity >= 0.5",
+    "value": 0.9285714285714286,
+    "specificity": 0.2727272727272727,
+    "status": "NOT MET"
+   }
+  }
+ }
+}

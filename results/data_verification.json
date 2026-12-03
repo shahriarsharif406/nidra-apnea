@@ -1,0 +1,1420 @@
+{
+ "envelope": {
+  "schema_version": "1.0",
+  "nidra_version": "0.1.0",
+  "dataset": [
+   "apnea-ecg",
+   "ucddb"
+  ],
+  "data_source": "physionet",
+  "protocol": null,
+  "git_commit": "3af08b0cd8f078725e447467e78b49d69bb7e48a",
+  "git_dirty": false,
+  "seed": 20261204,
+  "config_hash": "3ad70f37997fd938f3d24b2957874e56f262b2a6a435a721f41020af0732fe16",
+  "config_path": "configs/default.yaml",
+  "created_utc": "2026-12-03T16:27:47Z",
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "pandas": "3.0.5",
+   "lightgbm": "4.7.0",
+   "neurokit2": "0.3.0",
+   "wfdb": "5.15.0",
+   "matplotlib": "3.11.2",
+   "pyyaml": "6.0.3"
+  }
+ },
+ "payload": {
+  "checks": [
+   {
+    "id": "U1",
+    "claim": "Apnea-ECG: all 70 records have a .apn file (incl. x01-x35) and are 100 Hz single-lead",
+    "status": "held",
+    "observed": {
+     "n_present": 70,
+     "missing": [],
+     "records_failing": [],
+     "per_record": {
+      "a01": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 492
+      },
+      "a02": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 530
+      },
+      "a03": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 522
+      },
+      "a04": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 496
+      },
+      "a05": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 453
+      },
+      "a06": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 509
+      },
+      "a07": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 510
+      },
+      "a08": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 500
+      },
+      "a09": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 498
+      },
+      "a10": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 516
+      },
+      "a11": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 468
+      },
+      "a12": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 577
+      },
+      "a13": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 494
+      },
+      "a14": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 522
+      },
+      "a15": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 509
+      },
+      "a16": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 481
+      },
+      "a17": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 484
+      },
+      "a18": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 492
+      },
+      "a19": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 502
+      },
+      "a20": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 510
+      },
+      "b01": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 486
+      },
+      "b02": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 528
+      },
+      "b03": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 440
+      },
+      "b04": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 428
+      },
+      "b05": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 432
+      },
+      "c01": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 483
+      },
+      "c02": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 501
+      },
+      "c03": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 453
+      },
+      "c04": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 481
+      },
+      "c05": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 465
+      },
+      "c06": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 467
+      },
+      "c07": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 428
+      },
+      "c08": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 514
+      },
+      "c09": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 467
+      },
+      "c10": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 430
+      },
+      "x01": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 522
+      },
+      "x02": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 472
+      },
+      "x03": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 465
+      },
+      "x04": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 481
+      },
+      "x05": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 504
+      },
+      "x06": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 449
+      },
+      "x07": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 508
+      },
+      "x08": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 517
+      },
+      "x09": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 507
+      },
+      "x10": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 509
+      },
+      "x11": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 456
+      },
+      "x12": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 536
+      },
+      "x13": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 508
+      },
+      "x14": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 497
+      },
+      "x15": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 520
+      },
+      "x16": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 514
+      },
+      "x17": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 405
+      },
+      "x18": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 458
+      },
+      "x19": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 490
+      },
+      "x20": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 512
+      },
+      "x21": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 509
+      },
+      "x22": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 481
+      },
+      "x23": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 532
+      },
+      "x24": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 428
+      },
+      "x25": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 509
+      },
+      "x26": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 519
+      },
+      "x27": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 497
+      },
+      "x28": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 495
+      },
+      "x29": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 470
+      },
+      "x30": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 534
+      },
+      "x31": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 557
+      },
+      "x32": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 538
+      },
+      "x33": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 472
+      },
+      "x34": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 474
+      },
+      "x35": {
+       "fs": 100.0,
+       "n_sig": 1,
+       "has_apn": true,
+       "n_minutes": 482
+      }
+     }
+    }
+   },
+   {
+    "id": "U2",
+    "claim": "Apnea-ECG additional-information.txt holds per-record age, sex, height, weight (and maybe AHI/AI/HI)",
+    "status": "held",
+    "observed": {
+     "columns_found": [
+      "age",
+      "ahi_doc",
+      "ai_doc",
+      "height_cm",
+      "hi_doc",
+      "sex",
+      "weight_kg"
+     ],
+     "n_records_covered": 70,
+     "records_covered": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a07",
+      "a08",
+      "a09",
+      "a10",
+      "a11",
+      "a12",
+      "a13",
+      "a14",
+      "a15",
+      "a16",
+      "a17",
+      "a18",
+      "a19",
+      "a20",
+      "b01",
+      "b02",
+      "b03",
+      "b04",
+      "b05",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06",
+      "c07",
+      "c08",
+      "c09",
+      "c10",
+      "x01",
+      "x02",
+      "x03",
+      "x04",
+      "x05",
+      "x06",
+      "x07",
+      "x08",
+      "x09",
+      "x10",
+      "x11",
+      "x12",
+      "x13",
+      "x14",
+      "x15",
+      "x16",
+      "x17",
+      "x18",
+      "x19",
+      "x20",
+      "x21",
+      "x22",
+      "x23",
+      "x24",
+      "x25",
+      "x26",
+      "x27",
+      "x28",
+      "x29",
+      "x30",
+      "x31",
+      "x32",
+      "x33",
+      "x34",
+      "x35"
+     ],
+     "has_ahi": true,
+     "values_out_of_plausible_range": {},
+     "first_15_lines": [
+      "Additional information about the recordings used in the PhysioNet/CinC Challenge 2000",
+      "",
+      "The table below presents additional information (not made available during the challenge)",
+      "about the Apnea-ECG Database records.  The first column of the table contains the record",
+      "names.",
+      "",
+      "For scoring, each record was divided into one-minute non-overlapping segments.  The number",
+      "of such segments is given in the second column of the table below.  Each minute was classified",
+      "as either a \"non-apnea minute\" (tallied in the third column) or an \"apnea minute\" (in the",
+      "fourth column).  Minutes containing either apnea or hypopnea were classified as apnea minutes.",
+      "",
+      "The one-minute segments were grouped into 60-minute non-overlapping segments for each record,",
+      "and the number of these groups containing between 5 and 60 apnea minutes is tallied in the",
+      "fifth column, \"hours with apnea\".  Hours containing 1 to 4 apnea minutes (not considered to",
+      "be clinically significant) were counted as hours without apnea for this purpose."
+     ]
+    }
+   },
+   {
+    "id": "U3",
+    "claim": "UCDDB has 25 records ucddbNNN listed in RECORDS",
+    "status": "held",
+    "observed": {
+     "n_records": 25,
+     "ids": [
+      "ucddb002",
+      "ucddb003",
+      "ucddb005",
+      "ucddb006",
+      "ucddb007",
+      "ucddb008",
+      "ucddb009",
+      "ucddb010",
+      "ucddb011",
+      "ucddb012",
+      "ucddb013",
+      "ucddb014",
+      "ucddb015",
+      "ucddb017",
+      "ucddb018",
+      "ucddb019",
+      "ucddb020",
+      "ucddb021",
+      "ucddb022",
+      "ucddb023",
+      "ucddb024",
+      "ucddb025",
+      "ucddb026",
+      "ucddb027",
+      "ucddb028"
+     ]
+    }
+   },
+   {
+    "id": "U4",
+    "claim": "UCDDB .rec is EDF with exactly one channel labelled ECG, sampled at 128 Hz",
+    "status": "held",
+    "observed": {
+     "records_failing": [],
+     "ecg_fs_seen": [
+      128.0
+     ],
+     "per_record": {
+      "ucddb002": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2002-01-01T00:11:04"
+      },
+      "ucddb003": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:07:50"
+      },
+      "ucddb005": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:28:42"
+      },
+      "ucddb006": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:57:14"
+      },
+      "ucddb007": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:30:22"
+      },
+      "ucddb008": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2002-01-01T23:29:11"
+      },
+      "ucddb009": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2002-01-01T22:35:22"
+      },
+      "ucddb010": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2002-01-01T22:51:18"
+      },
+      "ucddb011": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "Right leg",
+        "ECG",
+        "Left leg",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T22:47:38"
+      },
+      "ucddb012": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:23:21"
+      },
+      "ucddb013": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:44:00"
+      },
+      "ucddb014": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2002-01-01T23:37:59"
+      },
+      "ucddb015": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:02:45"
+      },
+      "ucddb017": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:16:05"
+      },
+      "ucddb018": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:49:02"
+      },
+      "ucddb019": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:30:33"
+      },
+      "ucddb020": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:48:21"
+      },
+      "ucddb021": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T22:52:05"
+      },
+      "ucddb022": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T23:35:05"
+      },
+      "ucddb023": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T22:55:51"
+      },
+      "ucddb024": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T22:58:02"
+      },
+      "ucddb025": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T00:25:37"
+      },
+      "ucddb026": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T22:58:13"
+      },
+      "ucddb027": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Soud",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2003-01-01T22:56:30"
+      },
+      "ucddb028": {
+       "labels": [
+        "Lefteye",
+        "RightEye",
+        "EMG",
+        "C3A2",
+        "C4A1",
+        "ECG",
+        "SpO2",
+        "Sound",
+        "Flow",
+        "Sum",
+        "ribcage",
+        "abdo",
+        "BodyPos",
+        "Pulse"
+       ],
+       "ecg_channels": [
+        "ECG"
+       ],
+       "ecg_fs": [
+        128.0
+       ],
+       "units": [
+        "NV"
+       ],
+       "start": "2002-01-01T00:29:08"
+      }
+     }
+    }
+   },
+   {
+    "id": "U5",
+    "claim": "UCDDB _respevt.txt: clock time, event type, duration; origin = EDF start; no events after the recording",
+    "status": "held",
+    "observed": {
+     "event_types": {
+      "HYP-C": 1076,
+      "HYP-O": 1433,
+      "APNEA-O": 216,
+      "HYP-M": 114,
+      "APNEA-M": 136,
+      "POSSIBLE": 19,
+      "APNEA-C": 343,
+      "PB": 91
+     },
+     "types_not_in_EVENT_TYPE_MAP": [
+      "PB",
+      "POSSIBLE"
+     ],
+     "example_lines": [
+      "                              Respiratory Event List",
+      "        Respiratory Event           Desaturation   Snore Arousal     B/T",
+      " Time       Type   PB/CS  Duration  Low    %Drop                 Rate  Change",
+      "00:29:13  HYP-C             16       89.9    4.1     -     -      64.7   -5.7 ",
+      "00:59:46  HYP-C             20       92      2.1     -     -      85.2   -26.2"
+     ],
+     "events_after_recording_end": {},
+     "parse_errors": {}
+    }
+   },
+   {
+    "id": "U6",
+    "claim": "UCDDB _stage.txt: one integer code per 30-s epoch; codes are the ones in STAGE_CODE_MAP",
+    "status": "held",
+    "observed": {
+     "stage_codes": {
+      "0": 4707,
+      "1": 3016,
+      "2": 3403,
+      "3": 6985,
+      "4": 673,
+      "5": 1990,
+      "8": 15
+     },
+     "codes_not_in_map": [],
+     "epoch_count_minus_expected": {
+      "ucddb002": -1,
+      "ucddb003": 0,
+      "ucddb005": 0,
+      "ucddb006": 0,
+      "ucddb007": 0,
+      "ucddb008": 0,
+      "ucddb009": 0,
+      "ucddb010": 0,
+      "ucddb011": -1,
+      "ucddb012": 0,
+      "ucddb013": 0,
+      "ucddb014": 0,
+      "ucddb015": 0,
+      "ucddb017": 0,
+      "ucddb018": 0,
+      "ucddb019": 0,
+      "ucddb020": 0,
+      "ucddb021": 0,
+      "ucddb022": -1,
+      "ucddb023": 0,
+      "ucddb024": 0,
+      "ucddb025": 0,
+      "ucddb026": 0,
+      "ucddb027": 0,
+      "ucddb028": -1
+     },
+     "worst_abs_mismatch_epochs": 1
+    }
+   },
+   {
+    "id": "U7",
+    "claim": "Apnea-ECG subject overlap {x07,a05,a10,a20}: members exist and their ECG templates agree",
+    "status": "failed",
+    "observed": {
+     "within_group_template_r": {
+      "a05~a10": 0.9813619831568007,
+      "a05~a20": 0.5348983531398935,
+      "a05~x07": 0.9958622899854712,
+      "a10~a20": 0.590867763484589,
+      "a10~x07": 0.9663882840384357,
+      "a20~x07": 0.5045785126835708
+     },
+     "other_pairs_template_r_median": 0.8696536722218821,
+     "other_pairs_template_r_p5_p95": [
+      0.5691367354407268,
+      0.9788776978714179
+     ],
+     "note": "held = every within-group r exceeds the median r of unrelated pairs; if the unrelated-pair r is already above subjects.template_r the template rule over-merges"
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "envelope": {
+  "schema_version": "1.0",
+  "nidra_version": "0.1.0",
+  "dataset": [
+   "apnea-ecg",
+   "ucddb"
+  ],
+  "data_source": "physionet",
+  "protocol": null,
+  "git_commit": "3af08b0cd8f078725e447467e78b49d69bb7e48a",
+  "git_dirty": true,
+  "seed": 20261204,
+  "config_hash": "3ad70f37997fd938f3d24b2957874e56f262b2a6a435a721f41020af0732fe16",
+  "config_path": "configs/default.yaml",
+  "created_utc": "2026-12-03T16:42:51Z",
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "pandas": "3.0.5",
+   "lightgbm": "4.7.0",
+   "neurokit2": "0.3.0",
+   "wfdb": "5.15.0",
+   "matplotlib": "3.11.2",
+   "pyyaml": "6.0.3"
+  }
+ },
+ "payload": {
+  "argv": [
+   "/home/claude/nidra-apnea/nidra/run_all.py",
+   "--config",
+   "configs/default.yaml"
+  ],
+  "stages": [
+   "verify",
+   "features",
+   "subjects",
+   "leakage",
+   "models",
+   "external",
+   "failures",
+   "figures",
+   "report",
+   "demo"
+  ],
+  "timings_s": {
+   "verify": 16.23,
+   "features": 0.27,
+   "subjects": 2.57,
+   "leakage": 420.37,
+   "models": 412.98,
+   "external": 31.61,
+   "failures": 0.03,
+   "figures": 2.2,
+   "report": 0.0,
+   "demo": 33.14
+  },
+  "total_s": 919.4,
+  "exit_code": 0
+ }
+}

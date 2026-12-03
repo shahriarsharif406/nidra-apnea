@@ -1,0 +1,1398 @@
+{
+ "envelope": {
+  "schema_version": "1.0",
+  "nidra_version": "0.1.0",
+  "dataset": "apnea-ecg",
+  "data_source": "physionet",
+  "protocol": null,
+  "git_commit": "3af08b0cd8f078725e447467e78b49d69bb7e48a",
+  "git_dirty": true,
+  "seed": 20261204,
+  "config_hash": "3ad70f37997fd938f3d24b2957874e56f262b2a6a435a721f41020af0732fe16",
+  "config_path": "configs/default.yaml",
+  "created_utc": "2026-12-03T16:27:50Z",
+  "python": "3.13.18",
+  "packages": {
+   "numpy": "2.5.3",
+   "scipy": "1.18.1",
+   "scikit-learn": "1.9.1",
+   "pandas": "3.0.5",
+   "lightgbm": "4.7.0",
+   "neurokit2": "0.3.0",
+   "wfdb": "5.15.0",
+   "matplotlib": "3.11.2",
+   "pyyaml": "6.0.3"
+  }
+ },
+ "payload": {
+  "groups": {
+   "a01": "g00",
+   "a14": "g00",
+   "a02": "g01",
+   "x14": "g01",
+   "a03": "g02",
+   "x19": "g02",
+   "a04": "g03",
+   "a12": "g03",
+   "a05": "g04",
+   "a10": "g04",
+   "a20": "g04",
+   "x07": "g04",
+   "a06": "g05",
+   "x15": "g05",
+   "a07": "g06",
+   "a16": "g06",
+   "x01": "g06",
+   "x30": "g06",
+   "a08": "g07",
+   "a13": "g07",
+   "x20": "g07",
+   "a09": "g08",
+   "a18": "g08",
+   "a11": "g09",
+   "a15": "g10",
+   "x27": "g10",
+   "x28": "g10",
+   "a17": "g11",
+   "x12": "g11",
+   "a19": "g12",
+   "x05": "g12",
+   "x08": "g12",
+   "x25": "g12",
+   "b01": "g13",
+   "x03": "g13",
+   "b02": "g14",
+   "b03": "g14",
+   "x16": "g14",
+   "x21": "g14",
+   "b04": "g15",
+   "c08": "g15",
+   "b05": "g16",
+   "x11": "g16",
+   "c01": "g17",
+   "x35": "g17",
+   "c02": "g18",
+   "c09": "g18",
+   "c03": "g19",
+   "x04": "g19",
+   "c04": "g20",
+   "x29": "g20",
+   "c05": "g21",
+   "x33": "g21",
+   "c06": "g22",
+   "c07": "g23",
+   "x34": "g23",
+   "c10": "g24",
+   "x18": "g24",
+   "x02": "g25",
+   "x06": "g26",
+   "x24": "g26",
+   "x09": "g27",
+   "x23": "g27",
+   "x10": "g28",
+   "x13": "g29",
+   "x26": "g29",
+   "x17": "g30",
+   "x22": "g30",
+   "x31": "g31",
+   "x32": "g31"
+  },
+  "evidence": [
+   {
+    "a": "a05",
+    "b": "a10",
+    "rule": "literature",
+    "template_r": null,
+    "demographics": {}
+   },
+   {
+    "a": "a05",
+    "b": "a20",
+    "rule": "literature",
+    "template_r": null,
+    "demographics": {}
+   },
+   {
+    "a": "a05",
+    "b": "x07",
+    "rule": "literature",
+    "template_r": null,
+    "demographics": {}
+   },
+   {
+    "a": "a01",
+    "b": "a14",
+    "rule": "demographic",
+    "template_r": 0.9981621221137243,
+    "demographics": {
+     "age": [
+      51.0,
+      51.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      175.0,
+      175.0
+     ],
+     "weight_kg": [
+      102.0,
+      102.0
+     ]
+    }
+   },
+   {
+    "a": "a02",
+    "b": "x14",
+    "rule": "demographic",
+    "template_r": 0.8323876269516133,
+    "demographics": {
+     "age": [
+      38.0,
+      38.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      180.0,
+      180.0
+     ],
+     "weight_kg": [
+      120.0,
+      120.0
+     ]
+    }
+   },
+   {
+    "a": "a03",
+    "b": "x19",
+    "rule": "demographic",
+    "template_r": 0.997992295878981,
+    "demographics": {
+     "age": [
+      54.0,
+      54.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      168.0,
+      168.0
+     ],
+     "weight_kg": [
+      80.0,
+      80.0
+     ]
+    }
+   },
+   {
+    "a": "a04",
+    "b": "a12",
+    "rule": "demographic",
+    "template_r": 0.9677737633826772,
+    "demographics": {
+     "age": [
+      52.0,
+      52.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      173.0,
+      173.0
+     ],
+     "weight_kg": [
+      121.0,
+      121.0
+     ]
+    }
+   },
+   {
+    "a": "a05",
+    "b": "a10",
+    "rule": "demographic",
+    "template_r": 0.9813619831568007,
+    "demographics": {
+     "age": [
+      58.0,
+      58.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      78.0,
+      78.0
+     ]
+    }
+   },
+   {
+    "a": "a05",
+    "b": "a20",
+    "rule": "demographic",
+    "template_r": 0.5348983531398935,
+    "demographics": {
+     "age": [
+      58.0,
+      58.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      78.0,
+      78.0
+     ]
+    }
+   },
+   {
+    "a": "a05",
+    "b": "x07",
+    "rule": "demographic",
+    "template_r": 0.9958622899854712,
+    "demographics": {
+     "age": [
+      58.0,
+      58.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      78.0,
+      78.0
+     ]
+    }
+   },
+   {
+    "a": "a06",
+    "b": "x15",
+    "rule": "demographic",
+    "template_r": 0.9899034955519662,
+    "demographics": {
+     "age": [
+      63.0,
+      63.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      179.0,
+      179.0
+     ],
+     "weight_kg": [
+      104.0,
+      104.0
+     ]
+    }
+   },
+   {
+    "a": "a07",
+    "b": "a16",
+    "rule": "demographic",
+    "template_r": 0.9952889621287706,
+    "demographics": {
+     "age": [
+      44.0,
+      44.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      177.0,
+      177.0
+     ],
+     "weight_kg": [
+      105.0,
+      105.0
+     ]
+    }
+   },
+   {
+    "a": "a07",
+    "b": "x01",
+    "rule": "demographic",
+    "template_r": 0.9987959859038922,
+    "demographics": {
+     "age": [
+      44.0,
+      44.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      177.0,
+      177.0
+     ],
+     "weight_kg": [
+      105.0,
+      105.0
+     ]
+    }
+   },
+   {
+    "a": "a07",
+    "b": "x30",
+    "rule": "demographic",
+    "template_r": 0.9963292302457296,
+    "demographics": {
+     "age": [
+      44.0,
+      44.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      177.0,
+      177.0
+     ],
+     "weight_kg": [
+      105.0,
+      105.0
+     ]
+    }
+   },
+   {
+    "a": "a08",
+    "b": "a13",
+    "rule": "demographic",
+    "template_r": 0.9985364607877376,
+    "demographics": {
+     "age": [
+      51.0,
+      51.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      179.0,
+      179.0
+     ],
+     "weight_kg": [
+      88.0,
+      88.0
+     ]
+    }
+   },
+   {
+    "a": "a08",
+    "b": "x20",
+    "rule": "demographic",
+    "template_r": 0.9953339966511814,
+    "demographics": {
+     "age": [
+      51.0,
+      51.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      179.0,
+      179.0
+     ],
+     "weight_kg": [
+      88.0,
+      88.0
+     ]
+    }
+   },
+   {
+    "a": "a09",
+    "b": "a18",
+    "rule": "demographic",
+    "template_r": 0.9970640166703051,
+    "demographics": {
+     "age": [
+      52.0,
+      52.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      178.0,
+      178.0
+     ],
+     "weight_kg": [
+      82.0,
+      82.0
+     ]
+    }
+   },
+   {
+    "a": "a10",
+    "b": "a20",
+    "rule": "demographic",
+    "template_r": 0.590867763484589,
+    "demographics": {
+     "age": [
+      58.0,
+      58.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      78.0,
+      78.0
+     ]
+    }
+   },
+   {
+    "a": "a10",
+    "b": "x07",
+    "rule": "demographic",
+    "template_r": 0.9663882840384357,
+    "demographics": {
+     "age": [
+      58.0,
+      58.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      78.0,
+      78.0
+     ]
+    }
+   },
+   {
+    "a": "a13",
+    "b": "x20",
+    "rule": "demographic",
+    "template_r": 0.9986952271152592,
+    "demographics": {
+     "age": [
+      51.0,
+      51.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      179.0,
+      179.0
+     ],
+     "weight_kg": [
+      88.0,
+      88.0
+     ]
+    }
+   },
+   {
+    "a": "a15",
+    "b": "x27",
+    "rule": "demographic",
+    "template_r": 0.9785961625253742,
+    "demographics": {
+     "age": [
+      60.0,
+      60.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      113.0,
+      113.0
+     ]
+    }
+   },
+   {
+    "a": "a15",
+    "b": "x28",
+    "rule": "demographic",
+    "template_r": 0.9961418109366551,
+    "demographics": {
+     "age": [
+      60.0,
+      60.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      113.0,
+      113.0
+     ]
+    }
+   },
+   {
+    "a": "a16",
+    "b": "x01",
+    "rule": "demographic",
+    "template_r": 0.9986899278334436,
+    "demographics": {
+     "age": [
+      44.0,
+      44.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      177.0,
+      177.0
+     ],
+     "weight_kg": [
+      105.0,
+      105.0
+     ]
+    }
+   },
+   {
+    "a": "a16",
+    "b": "x30",
+    "rule": "demographic",
+    "template_r": 0.9998115392837894,
+    "demographics": {
+     "age": [
+      44.0,
+      44.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      177.0,
+      177.0
+     ],
+     "weight_kg": [
+      105.0,
+      105.0
+     ]
+    }
+   },
+   {
+    "a": "a17",
+    "b": "x12",
+    "rule": "demographic",
+    "template_r": 0.9964281214359609,
+    "demographics": {
+     "age": [
+      40.0,
+      40.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      179.0,
+      179.0
+     ],
+     "weight_kg": [
+      96.0,
+      96.0
+     ]
+    }
+   },
+   {
+    "a": "a19",
+    "b": "x05",
+    "rule": "demographic",
+    "template_r": 0.9871388174581868,
+    "demographics": {
+     "age": [
+      55.0,
+      55.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      178.0,
+      178.0
+     ],
+     "weight_kg": [
+      90.0,
+      90.0
+     ]
+    }
+   },
+   {
+    "a": "a19",
+    "b": "x08",
+    "rule": "demographic",
+    "template_r": 0.5859184429688212,
+    "demographics": {
+     "age": [
+      55.0,
+      55.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      178.0,
+      178.0
+     ],
+     "weight_kg": [
+      90.0,
+      90.0
+     ]
+    }
+   },
+   {
+    "a": "a19",
+    "b": "x25",
+    "rule": "demographic",
+    "template_r": 0.5214908937868188,
+    "demographics": {
+     "age": [
+      55.0,
+      55.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      178.0,
+      178.0
+     ],
+     "weight_kg": [
+      90.0,
+      90.0
+     ]
+    }
+   },
+   {
+    "a": "a20",
+    "b": "x07",
+    "rule": "demographic",
+    "template_r": 0.5045785126835708,
+    "demographics": {
+     "age": [
+      58.0,
+      58.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      78.0,
+      78.0
+     ]
+    }
+   },
+   {
+    "a": "b01",
+    "b": "x03",
+    "rule": "demographic",
+    "template_r": 0.999128787928773,
+    "demographics": {
+     "age": [
+      44.0,
+      44.0
+     ],
+     "sex": [
+      "F",
+      "F"
+     ],
+     "height_cm": [
+      170.0,
+      170.0
+     ],
+     "weight_kg": [
+      63.0,
+      63.0
+     ]
+    }
+   },
+   {
+    "a": "b02",
+    "b": "b03",
+    "rule": "demographic",
+    "template_r": 0.4218923180185643,
+    "demographics": {
+     "age": [
+      53.0,
+      53.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      85.0,
+      85.0
+     ]
+    }
+   },
+   {
+    "a": "b02",
+    "b": "x16",
+    "rule": "demographic",
+    "template_r": 0.32402353223808367,
+    "demographics": {
+     "age": [
+      53.0,
+      53.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      85.0,
+      85.0
+     ]
+    }
+   },
+   {
+    "a": "b02",
+    "b": "x21",
+    "rule": "demographic",
+    "template_r": 0.6318939880998118,
+    "demographics": {
+     "age": [
+      53.0,
+      53.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      85.0,
+      85.0
+     ]
+    }
+   },
+   {
+    "a": "b03",
+    "b": "x16",
+    "rule": "demographic",
+    "template_r": 0.9753333602598108,
+    "demographics": {
+     "age": [
+      53.0,
+      53.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      85.0,
+      85.0
+     ]
+    }
+   },
+   {
+    "a": "b03",
+    "b": "x21",
+    "rule": "demographic",
+    "template_r": 0.8688886155003396,
+    "demographics": {
+     "age": [
+      53.0,
+      53.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      85.0,
+      85.0
+     ]
+    }
+   },
+   {
+    "a": "b04",
+    "b": "c08",
+    "rule": "demographic",
+    "template_r": 0.967822287726034,
+    "demographics": {
+     "age": [
+      42.0,
+      42.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      180.0,
+      180.0
+     ],
+     "weight_kg": [
+      64.0,
+      64.0
+     ]
+    }
+   },
+   {
+    "a": "b05",
+    "b": "x11",
+    "rule": "demographic",
+    "template_r": 0.9935373647479758,
+    "demographics": {
+     "age": [
+      52.0,
+      52.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      180.0,
+      180.0
+     ],
+     "weight_kg": [
+      135.0,
+      135.0
+     ]
+    }
+   },
+   {
+    "a": "c01",
+    "b": "x35",
+    "rule": "demographic",
+    "template_r": 0.9577808859817599,
+    "demographics": {
+     "age": [
+      31.0,
+      31.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      184.0,
+      184.0
+     ],
+     "weight_kg": [
+      74.0,
+      74.0
+     ]
+    }
+   },
+   {
+    "a": "c02",
+    "b": "c09",
+    "rule": "demographic",
+    "template_r": 0.997601714225321,
+    "demographics": {
+     "age": [
+      37.0,
+      37.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      180.0,
+      180.0
+     ],
+     "weight_kg": [
+      83.0,
+      83.0
+     ]
+    }
+   },
+   {
+    "a": "c03",
+    "b": "x04",
+    "rule": "demographic",
+    "template_r": 0.9939319651457306,
+    "demographics": {
+     "age": [
+      39.0,
+      39.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      184.0,
+      184.0
+     ],
+     "weight_kg": [
+      65.0,
+      65.0
+     ]
+    }
+   },
+   {
+    "a": "c04",
+    "b": "x29",
+    "rule": "demographic",
+    "template_r": 0.9947420585978254,
+    "demographics": {
+     "age": [
+      41.0,
+      41.0
+     ],
+     "sex": [
+      "F",
+      "F"
+     ],
+     "height_cm": [
+      180.0,
+      180.0
+     ],
+     "weight_kg": [
+      65.0,
+      65.0
+     ]
+    }
+   },
+   {
+    "a": "c05",
+    "b": "x33",
+    "rule": "demographic",
+    "template_r": 0.915197939271081,
+    "demographics": {
+     "age": [
+      28.0,
+      28.0
+     ],
+     "sex": [
+      "F",
+      "F"
+     ],
+     "height_cm": [
+      169.0,
+      169.0
+     ],
+     "weight_kg": [
+      57.0,
+      57.0
+     ]
+    }
+   },
+   {
+    "a": "c07",
+    "b": "x34",
+    "rule": "demographic",
+    "template_r": 0.9955101120595065,
+    "demographics": {
+     "age": [
+      30.0,
+      30.0
+     ],
+     "sex": [
+      "F",
+      "F"
+     ],
+     "height_cm": [
+      168.0,
+      168.0
+     ],
+     "weight_kg": [
+      56.0,
+      56.0
+     ]
+    }
+   },
+   {
+    "a": "c10",
+    "b": "x18",
+    "rule": "demographic",
+    "template_r": 0.9819290200350673,
+    "demographics": {
+     "age": [
+      27.0,
+      27.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      184.0,
+      184.0
+     ],
+     "weight_kg": [
+      72.0,
+      72.0
+     ]
+    }
+   },
+   {
+    "a": "x01",
+    "b": "x30",
+    "rule": "demographic",
+    "template_r": 0.9990295740867384,
+    "demographics": {
+     "age": [
+      44.0,
+      44.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      177.0,
+      177.0
+     ],
+     "weight_kg": [
+      105.0,
+      105.0
+     ]
+    }
+   },
+   {
+    "a": "x05",
+    "b": "x08",
+    "rule": "demographic",
+    "template_r": 0.5235525616179031,
+    "demographics": {
+     "age": [
+      55.0,
+      55.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      178.0,
+      178.0
+     ],
+     "weight_kg": [
+      90.0,
+      90.0
+     ]
+    }
+   },
+   {
+    "a": "x05",
+    "b": "x25",
+    "rule": "demographic",
+    "template_r": 0.47368148173137736,
+    "demographics": {
+     "age": [
+      55.0,
+      55.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      178.0,
+      178.0
+     ],
+     "weight_kg": [
+      90.0,
+      90.0
+     ]
+    }
+   },
+   {
+    "a": "x06",
+    "b": "x24",
+    "rule": "demographic",
+    "template_r": 0.9988453786267111,
+    "demographics": {
+     "age": [
+      31.0,
+      31.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      170.0,
+      170.0
+     ],
+     "weight_kg": [
+      66.0,
+      66.0
+     ]
+    }
+   },
+   {
+    "a": "x08",
+    "b": "x25",
+    "rule": "demographic",
+    "template_r": 0.99244644572629,
+    "demographics": {
+     "age": [
+      55.0,
+      55.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      178.0,
+      178.0
+     ],
+     "weight_kg": [
+      90.0,
+      90.0
+     ]
+    }
+   },
+   {
+    "a": "x09",
+    "b": "x23",
+    "rule": "demographic",
+    "template_r": 0.9958101754677947,
+    "demographics": {
+     "age": [
+      43.0,
+      43.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      177.0,
+      177.0
+     ],
+     "weight_kg": [
+      80.0,
+      80.0
+     ]
+    }
+   },
+   {
+    "a": "x13",
+    "b": "x26",
+    "rule": "demographic",
+    "template_r": 0.9608626323732968,
+    "demographics": {
+     "age": [
+      57.0,
+      57.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      171.0,
+      171.0
+     ],
+     "weight_kg": [
+      97.0,
+      97.0
+     ]
+    }
+   },
+   {
+    "a": "x16",
+    "b": "x21",
+    "rule": "demographic",
+    "template_r": 0.8376714733843151,
+    "demographics": {
+     "age": [
+      53.0,
+      53.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      85.0,
+      85.0
+     ]
+    }
+   },
+   {
+    "a": "x17",
+    "b": "x22",
+    "rule": "demographic",
+    "template_r": 0.8066302803077277,
+    "demographics": {
+     "age": [
+      27.0,
+      27.0
+     ],
+     "sex": [
+      "F",
+      "F"
+     ],
+     "height_cm": [
+      158.0,
+      158.0
+     ],
+     "weight_kg": [
+      53.0,
+      53.0
+     ]
+    }
+   },
+   {
+    "a": "x27",
+    "b": "x28",
+    "rule": "demographic",
+    "template_r": 0.9710458283715306,
+    "demographics": {
+     "age": [
+      60.0,
+      60.0
+     ],
+     "sex": [
+      "M",
+      "M"
+     ],
+     "height_cm": [
+      176.0,
+      176.0
+     ],
+     "weight_kg": [
+      113.0,
+      113.0
+     ]
+    }
+   },
+   {
+    "a": "x31",
+    "b": "x32",
+    "rule": "demographic",
+    "template_r": 0.998605388742555,
+    "demographics": {
+     "age": [
+      29.0,
+      29.0
+     ],
+     "sex": [
+      "F",
+      "F"
+     ],
+     "height_cm": [
+      183.0,
+      183.0
+     ],
+     "weight_kg": [
+      100.0,
+      100.0
+     ]
+    }
+   }
+  ],
+  "mode": "conservative",
+  "n_groups": 32,
+  "diagnostics": {
+   "n_records": 70,
+   "n_groups": 32,
+   "largest_group_size": 4,
+   "merges_by_rule": {
+    "demographic": 52,
+    "literature": 3
+   },
+   "pairwise_template_r_percentiles": {
+    "p5": 0.47469404554733574,
+    "p25": 0.7218224657411787,
+    "p50": 0.8372052305542848,
+    "p75": 0.9101430649381935,
+    "p95": 0.962189743447318
+   },
+   "literature_groups_present": [
+    [
+     "a05",
+     "a10",
+     "a20",
+     "x07"
+    ]
+   ]
+  }
+ }
+}
