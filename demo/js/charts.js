@@ -129,11 +129,11 @@ export function drawLeaky(svg, protocols, metric, ghost) {
       svg.append(s('line', { x1: cx, x2: cx, y1: Y(c.lo), y2: Y(c.hi), stroke: C.ink, 'stroke-width': 2 }));
       for (const v of [c.lo, c.hi]) svg.append(s('line', { x1: cx - 7, x2: cx + 7, y1: Y(v), y2: Y(v), stroke: C.ink, 'stroke-width': 2 }));
     }
-    svg.append(s('text', { x: cx, y: Y(c.hi != null ? c.hi : c.point) - 6, 'text-anchor': 'middle', class: 'ch-val', text: c.point.toFixed(2) }));
+    svg.append(s('text', { x: cx, y: Y(c.hi != null ? c.hi : c.point) - 6, 'text-anchor': 'middle', class: 'ch-val', text: ghost ? '—' : c.point.toFixed(2) })); // review: no invented numbers printed in fixture mode
     const base = H - B + 16;
     svg.append(s('text', { x: cx, y: base, 'text-anchor': 'middle', class: 'ch-cat', text: p.id === 'H1_record' ? 'H1 (record)' : p.id }));
     svg.append(s('text', { x: cx, y: base + 14, 'text-anchor': 'middle', class: 'ch-lab', text: SHORT[p.id] || p.name }));
-    svg.append(s('text', { x: cx, y: base + 28, 'text-anchor': 'middle', class: 'ch-num', text: `[${c.lo != null ? c.lo.toFixed(2) : DASH}${DASH}${c.hi != null ? c.hi.toFixed(2) : DASH}]` }));
+    svg.append(s('text', { x: cx, y: base + 28, 'text-anchor': 'middle', class: 'ch-num', text: ghost ? '[—]' : `[${c.lo != null ? c.lo.toFixed(2) : DASH}${DASH}${c.hi != null ? c.hi.toFixed(2) : DASH}]` }));
   });
   // group brackets
   const grp = (a, b, text, col) => {

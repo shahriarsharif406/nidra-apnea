@@ -41,3 +41,19 @@ def smoke_cfg():
 
 def physionet_available() -> bool:
     return (ROOT / "data" / "apnea-ecg" / ".nidra_verified.json").exists()
+
+
+def write_test_stamp(root: Path) -> None:
+    """TEST ONLY: write SHA256SUMS.txt over the files in ``root`` plus a matching stamp, exactly as
+    scripts/download_data.py would after a verified download (so registry.is_verified accepts the folder)."""
+    import hashlib
+    import json
+
+    root = Path(root)
+    lines = [f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}" for p in sorted(root.iterdir())
+             if p.is_file() and p.name not in (".nidra_verified.json", "SHA256SUMS.txt")]
+    text = "\n".join(lines) + "\n"
+    (root / "SHA256SUMS.txt").write_text(text, encoding="utf-8")
+    (root / ".nidra_verified.json").write_text(json.dumps(
+        {"ok": True, "dataset": "test", "n_files": len(lines),
+         "sha256sums_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}))

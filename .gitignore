@@ -1,5 +1,6 @@
-data/
-cache/
+# review fix: was "data/", which also ignored nidra/data/ (the package) and demo/data/ (the real export)
+/data/
+/cache/
 __pycache__/
 *.pyc
 .pytest_cache/

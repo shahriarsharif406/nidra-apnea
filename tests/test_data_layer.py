@@ -228,6 +228,7 @@ def test_real_apnea_ecg_a01_basic():
 def test_verify_data_reports_pass_and_fail_per_fact(tmp_path, smoke_cfg):
     """verify_data logic on synthetic files in tmp folders carrying a test-only stamp: U2/U4/U5/U6 hold, U1/U3
     fail (not 70 / 25 records), and the CLI exits 1. (The stamp is fabricated here only to exercise the code.)"""
+    from conftest import write_test_stamp
     from nidra.data import registry
     from nidra.data.verify import run_verification
 
@@ -235,7 +236,7 @@ def test_verify_data_reports_pass_and_fail_per_fact(tmp_path, smoke_cfg):
     smoke_cfg["data"]["ucddb_root"] = str(tmp_path / "uc")
     for ds in ("apnea-ecg", "ucddb"):
         next(registry.iter_recordings(ds, smoke_cfg, limit=1))
-        (tmp_path / ("ae" if ds == "apnea-ecg" else "uc") / ".nidra_verified.json").write_text('{"ok": true}')
+        write_test_stamp(tmp_path / ("ae" if ds == "apnea-ecg" else "uc"))  # review: a bare {"ok": true} no longer verifies
     got = {c["id"]: c["status"] for c in run_verification(smoke_cfg)}
     assert got["U2"] == "held" and got["U4"] == "held"
     assert got["U1"] == "failed" and got["U3"] == "failed"
