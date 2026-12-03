@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nidra — the night, measured</title>
+<meta name="description" content="Sleep-apnea screening from one ECG lead, judged only on people the model never saw. Leaky vs honest evaluation, with confidence intervals. Not a diagnosis.">
+<meta name="theme-color" content="#0A3D4A">
+<link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+<script type="module" src="js/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div id="banner" class="banner" role="region" aria-label="Development fixture warning" hidden>
+  <strong>DEVELOPMENT FIXTURE &mdash; not real results.</strong>
+  <span>These numbers are invented to test the page. Headline claims are hidden.</span>
+  <ul id="banner-reasons" class="banner-why"></ul>
+</div>
+
+<header class="top">
+  <a class="brand" href="#hero" aria-label="Nidra, top of page"><span class="moon" aria-hidden="true"></span>Nidra</a>
+  <nav class="nav" aria-label="Chapters">
+    <a href="#night">Night</a><a href="#ahi">AHI</a><a href="#leaky">Leaky vs honest</a><a href="#failures">Failures</a><a href="#limits">Limits</a>
+  </nav>
+  <details class="menu"><summary aria-label="Chapters menu">Menu</summary>
+    <div class="menu-body"><a href="#night">Night</a><a href="#ahi">AHI</a><a href="#leaky">Leaky vs honest</a><a href="#failures">Failures</a><a href="#limits">Limits</a></div>
+  </details>
+  <span class="chip-nd" role="note">Not a diagnosis</span>
+</header>
+
+<div id="scene" aria-hidden="true">
+  <img class="still" src="assets/sea-fallback.svg" alt="" width="1600" height="900" fetchpriority="high">
+  <canvas id="sea"></canvas>
+</div>
+<p id="sr-status" class="sr" role="status" aria-live="polite"></p>
+
+<main id="main" tabindex="-1">
+  <section id="hero" class="chapter hero" aria-labelledby="hero-h">
+    <div class="dock"><div id="hero-panel" class="panel hero-panel" aria-live="off"><p class="note">Loading the night&hellip;</p></div></div>
+  </section>
+
+  <section id="night" class="chapter" aria-labelledby="night-h">
+    <div class="dock"><div id="night-panel" class="panel wm wide"><p class="note">Loading&hellip;</p></div></div>
+  </section>
+
+  <section id="ahi" class="chapter" aria-labelledby="ahi-h">
+    <div class="dock"><div id="ahi-panel" class="panel wm"><p class="note">Loading&hellip;</p></div></div>
+  </section>
+
+  <section id="leaky" class="chapter moment" aria-labelledby="leaky-h">
+    <div class="dock"><div id="leaky-panel" class="panel wm big"><p class="note">Loading&hellip;</p></div></div>
+  </section>
+
+  <section id="failures" class="chapter" aria-labelledby="fail-h">
+    <div class="dock"><div id="fail-panel" class="panel wm wide"><p class="note">Loading&hellip;</p></div></div>
+  </section>
+
+  <section id="limits" class="chapter" aria-labelledby="limits-h">
+    <div class="dock limits">
+      <h2 id="limits-h" class="sr">Limitations and who could be harmed</h2>
+      <article class="panel nd">
+        <h3>Not a diagnosis</h3>
+        <p>Nidra is a research prototype that scores one ECG lead. It is not a medical device, not a replacement for a sleep study (polysomnography) or a home sleep test, and has not been reviewed by any regulator.</p>
+        <p>Do not use it to decide treatment, or to conclude that you do not have sleep apnea. If you snore loudly, stop breathing at night, or are very sleepy by day, ask a doctor.</p>
+      </article>
+      <article class="panel">
+        <h3>What we did not test</h3>
+        <ul>
+          <li>Only two adult cohorts: German (Apnea-ECG) and Irish (UCDDB) sleep-clinic referrals, mostly men, mostly people already suspected of sleep-disordered breathing. In the general population the share of correct alarms will be lower.</li>
+          <li>The external cohort has only 25 nights, so confidence intervals are wide. We show them anyway.</li>
+          <li>Nothing about wearables, smartwatches, PPG, children, pregnancy, pacemakers or arrhythmias.</li>
+          <li>Nidra cannot tell sleep from wake, so it divides by recording time. It tends to underestimate AHI in people who lie awake for long.</li>
+          <li>It cannot tell obstructive from central apnea. Apnea-ECG has per-minute labels only, so no AHI claim is made on it.</li>
+        </ul>
+      </article>
+      <article class="panel">
+        <h3>Who could be harmed</h3>
+        <ul>
+          <li><strong>People wrongly cleared</strong> (false reassurance): someone with moderate or severe apnea told they are fine may delay care. These cases are listed first.</li>
+          <li><strong>People wrongly flagged</strong> (false alarm): worry, extra tests and cost.</li>
+          <li><strong>People unlike the training data</strong>: women, older adults, non-European people and those with heart-rhythm problems were barely or never tested. Errors there are unknown and may be larger.</li>
+          <li><strong>Misuse</strong>: as a diagnosis, or by anyone who would use a screening score to deny insurance, work or care.</li>
+          <li>When more than 30% of a night is noisy, Nidra says so instead of guessing.</li>
+        </ul>
+      </article>
+      <article class="panel prov-panel"><div id="prov"></div></article>
+    </div>
+  </section>
+</main>
+
+<noscript><div class="panel noscript-panel"><p><strong>Nidra needs JavaScript</strong> to draw its charts. Nothing on this page is a diagnosis. The code and the numbers are in the project repository.</p></div></noscript>
+</body>
+</html>

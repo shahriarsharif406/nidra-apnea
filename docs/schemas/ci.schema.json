@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ci.schema.json",
+  "title": "Point estimate with 95% CI",
+  "type": "object",
+  "required": ["point", "lo", "hi"],
+  "properties": {
+    "point": {"type": ["number", "null"]},
+    "lo": {"type": ["number", "null"]},
+    "hi": {"type": ["number", "null"]},
+    "B": {"type": "integer"},
+    "n_clusters": {"type": "integer"},
+    "method": {"type": "string"}
+  }
+}

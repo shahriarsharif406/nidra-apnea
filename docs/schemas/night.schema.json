@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "night.schema.json",
+  "title": "demo/data/nights/<record_id>.json — one held-out night",
+  "type": "object",
+  "required": ["envelope", "record_id", "dataset", "protocol", "held_out_note", "minute_s", "threshold", "minutes", "summary", "ecg_snippets", "failure_codes"],
+  "properties": {
+    "envelope": {"$ref": "envelope.schema.json"},
+    "record_id": {"type": "string"},
+    "dataset": {"enum": ["apnea-ecg", "ucddb"]},
+    "protocol": {"enum": ["H1", "E1"]},
+    "held_out_note": {"type": "string", "description": "e.g. 'H1 repeat 0 fold 3: subject group g07 not in training' or 'E1: model trained only on Apnea-ECG'"},
+    "minute_s": {"const": 60},
+    "threshold": {"type": "number", "minimum": 0, "maximum": 1},
+    "minutes": {
+      "type": "object",
+      "required": ["t_min", "prob", "label", "abstain", "sqi", "hr_bpm", "edr", "stage"],
+      "description": "Parallel arrays, all the same length n_minutes.",
+      "properties": {
+        "t_min": {"type": "array", "items": {"type": "integer"}},
+        "prob": {"type": "array", "items": {"type": ["number", "null"], "minimum": 0, "maximum": 1}},
+        "label": {"type": "array", "items": {"enum": [0, 1, -1]}},
+        "abstain": {"type": "array", "items": {"enum": [0, 1]}},
+        "sqi": {"type": "array", "items": {"type": ["number", "null"]}},
+        "hr_bpm": {"type": "array", "items": {"type": ["number", "null"]}},
+        "edr": {"type": "array", "items": {"type": ["number", "null"]}},
+        "stage": {"oneOf": [{"type": "null"}, {"type": "array", "items": {"enum": [0, 1, 2, 3, 4, -1]}}]}
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["n_minutes", "coverage", "status", "ami_ref", "ami_hat", "ahi_ref", "ahi_hat", "severity_ref", "severity_hat", "minute_accuracy", "minute_sensitivity", "minute_specificity"],
+      "properties": {
+        "n_minutes": {"type": "integer"},
+        "coverage": {"type": "number"},
+        "status": {"enum": ["ok", "insufficient_signal"]},
+        "ami_ref": {"type": ["number", "null"], "description": "apnea-min/h (reference minute labels)"},
+        "ami_hat": {"type": ["number", "null"]},
+        "ahi_ref": {"type": ["number", "null"], "description": "events/h, UCDDB only; null for Apnea-ECG"},
+        "ahi_hat": {"type": ["number", "null"], "description": "events/h, UCDDB only"},
+        "severity_ref": {"enum": ["normal", "mild", "moderate", "severe", null]},
+        "severity_hat": {"enum": ["normal", "mild", "moderate", "severe", null]},
+        "minute_accuracy": {"type": ["number", "null"]},
+        "minute_sensitivity": {"type": ["number", "null"]},
+        "minute_specificity": {"type": ["number", "null"]}
+      }
+    },
+    "ecg_snippets": {
+      "type": "array", "maxItems": 2,
+      "items": {"type": "object", "required": ["kind", "start_s", "fs", "mv", "rpeaks"],
+                "properties": {"kind": {"enum": ["apnea", "normal"]}, "start_s": {"type": "number"},
+                               "fs": {"const": 100}, "mv": {"type": "array", "items": {"type": "number"}, "maxItems": 3000},
+                               "rpeaks": {"type": "array", "items": {"type": "integer"}}}}
+    },
+    "failure_codes": {"type": "array", "items": {"enum": ["F1", "F2", "F3", "F4"]}}
+  }
+}

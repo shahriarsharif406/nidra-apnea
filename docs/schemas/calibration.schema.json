@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "calibration.schema.json",
+  "title": "demo/data/calibration.json — reliability + risk-coverage",
+  "type": "object",
+  "required": ["envelope", "reliability", "risk_coverage", "abstain_threshold"],
+  "properties": {
+    "envelope": {"$ref": "envelope.schema.json"},
+    "abstain_threshold": {"type": "number"},
+    "reliability": {"type": "object", "description": "keys: H1, E1",
+                    "additionalProperties": {"type": "object", "required": ["bin_lo", "bin_hi", "mean_pred", "frac_pos", "count", "ece"]}},
+    "risk_coverage": {"type": "object", "description": "keys: H1, E1",
+                      "additionalProperties": {"type": "object", "required": ["sqi_cut", "coverage", "error"]}}
+  }
+}

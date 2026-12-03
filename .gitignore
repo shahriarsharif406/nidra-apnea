@@ -1,0 +1,14 @@
+data/
+cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+demo/data_synthetic/
+results/run.log
+results/models/
+# results/*.json, results/*.csv, results/figures/ and demo/data/ ARE committed (real PhysioNet run only).
+results_smoke/
+
+demo/_qa/
+*.egg-info/
+results_smoke/

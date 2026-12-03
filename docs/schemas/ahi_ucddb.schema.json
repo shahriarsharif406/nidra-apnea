@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ahi_ucddb.schema.json",
+  "title": "demo/data/ahi_ucddb.json — external AHI validation (events/h)",
+  "type": "object",
+  "required": ["envelope", "mapping", "records", "mae", "bland_altman", "severity", "screen15", "minute_metrics"],
+  "properties": {
+    "envelope": {"$ref": "envelope.schema.json"},
+    "mapping": {"type": "object", "required": ["a", "b", "source"],
+                "properties": {"a": {"type": "number"}, "b": {"type": "number"},
+                               "source": {"enum": ["apnea-ecg-doc-ahi", "identity"]}}},
+    "records": {
+      "type": "array",
+      "items": {"type": "object",
+                "required": ["record_id", "ahi_ref", "ahi_hat", "ahi_hat_recal", "severity_ref", "severity_hat", "tst_h", "coverage", "status"],
+                "properties": {"record_id": {"type": "string"}, "ahi_ref": {"type": "number"},
+                               "ahi_hat": {"type": ["number", "null"]}, "ahi_hat_recal": {"type": ["number", "null"]},
+                               "severity_ref": {"type": "string"}, "severity_hat": {"type": ["string", "null"]},
+                               "tst_h": {"type": "number"}, "coverage": {"type": "number"},
+                               "status": {"enum": ["ok", "insufficient_signal"]}}}
+    },
+    "mae": {"$ref": "ci.schema.json"},
+    "mae_recal": {"$ref": "ci.schema.json"},
+    "bland_altman": {"type": "object", "required": ["bias", "loa_lo", "loa_hi", "prop_bias_slope", "n"],
+                     "properties": {"bias": {"$ref": "ci.schema.json"}, "loa_lo": {"type": "number"},
+                                    "loa_hi": {"type": "number"}, "prop_bias_slope": {"type": "number"},
+                                    "n": {"type": "integer"}}},
+    "severity": {"type": "object", "required": ["labels", "confusion", "kappa_linear"],
+                 "properties": {"labels": {"type": "array", "items": {"type": "string"}, "minItems": 4, "maxItems": 4},
+                                "confusion": {"type": "array", "items": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4}, "minItems": 4, "maxItems": 4},
+                                "kappa_linear": {"$ref": "ci.schema.json"}}},
+    "screen15": {"type": "object", "required": ["tp", "fn", "fp", "tn", "sensitivity", "specificity"],
+                 "properties": {"tp": {"type": "integer"}, "fn": {"type": "integer"}, "fp": {"type": "integer"}, "tn": {"type": "integer"},
+                                "sensitivity": {"$ref": "ci.schema.json"}, "specificity": {"$ref": "ci.schema.json"}}},
+    "minute_metrics": {"type": "object", "additionalProperties": {"$ref": "ci.schema.json"}}
+  }
+}

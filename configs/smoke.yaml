@@ -1,0 +1,40 @@
+# SYNTHETIC smoke test — exercises the whole pipeline in ~2 min. Produces NO results.
+seed: 7
+n_jobs: 2
+
+paths:
+  results_dir: results_smoke               # every stage writes here
+
+data:
+  source: synthetic
+  apnea_ecg_root: data/synthetic/apnea-ecg
+  ucddb_root: data/synthetic/ucddb
+  cache_dir: cache/smoke
+  limit_records: null
+
+signal: {target_fs: 100.0, band_hz: [0.5, 40.0], rpeak_method: neurokit, rr_valid_range_s: [0.33, 2.0], rr_max_rel_change: 0.30}
+quality: {template_min_corr: 0.80, min_beats_per_minute: 30, abstain_sqi_below: 0.70, record_max_abstain_fraction: 0.30}
+features: {context_min: 2, per_record_normalization: true}
+subjects: {mode: conservative, age_tol_y: 1, height_tol_cm: 2, weight_tol_kg: 3, template_r: 0.97}
+models:
+  primary: M2
+  compare: [B0, B1, M1, M2]
+  M1: {C: 1.0}
+  M2: {n_estimators: 50, learning_rate: 0.1, num_leaves: 7, min_child_samples: 20, subsample: 0.8, subsample_freq: 1, colsample_bytree: 0.8, reg_lambda: 1.0}
+calibration: {method: isotonic}
+eval: {outer_folds: 3, repeats: 1, inner_folds: 3, protocols: [L1, L2, H1, H1_record], bootstrap_B: 50, alpha: 0.05, stratify_apnea_fraction: 0.10}
+ahi: {severity_edges: [5, 15, 30], min_record_hours: 0.5, mapping: auto}
+criteria: {minute_auroc_ci_lo_min: 0.80, screen15_sensitivity_min: 0.85, screen15_specificity_min: 0.50, ece_max: 0.05}
+demo: {out_dir: demo/data_synthetic, n_nights_apnea_ecg: 3, snippet_seconds: 30}
+
+synthetic:
+  root: data/synthetic
+  apnea_ecg:                        # mimics naming so L2 and subject rules are exercised
+    records: [a01, a02, a03, a04, b01, c01, c02, x01, x02, x03, x04, x05]
+    hours: 1.0
+    repeat_subject_pairs: [[a01, x01], [a02, x02]]   # same synthetic "person" (same beat shape + demographics)
+  ucddb:
+    records: [ucddb002, ucddb003, ucddb005, ucddb006, ucddb007, ucddb008]
+    hours: 2.0
+  apnea_minute_fraction_range: [0.0, 0.6]
+  noisy_minute_fraction: 0.05

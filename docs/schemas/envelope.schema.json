@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "envelope.schema.json",
+  "title": "Nidra provenance envelope",
+  "type": "object",
+  "required": ["schema_version", "nidra_version", "dataset", "data_source", "protocol", "git_commit", "git_dirty",
+               "seed", "config_hash", "config_path", "created_utc", "python", "packages"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "nidra_version": {"type": "string"},
+    "dataset": {"oneOf": [{"type": "string"}, {"type": "array", "items": {"type": "string"}}]},
+    "data_source": {"enum": ["physionet", "synthetic"]},
+    "protocol": {"type": ["string", "null"]},
+    "git_commit": {"type": "string"},
+    "git_dirty": {"type": "boolean"},
+    "seed": {"type": "integer"},
+    "config_hash": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "config_path": {"type": "string"},
+    "created_utc": {"type": "string"},
+    "python": {"type": "string"},
+    "packages": {"type": "object", "additionalProperties": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

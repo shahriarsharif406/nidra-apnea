@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "failures.schema.json",
+  "title": "demo/data/failures.json — listed failure cases",
+  "type": "object",
+  "required": ["envelope", "codes", "cases"],
+  "properties": {
+    "envelope": {"$ref": "envelope.schema.json"},
+    "codes": {"type": "object", "additionalProperties": {"type": "string"}},
+    "cases": {"type": "array",
+              "items": {"type": "object", "required": ["record_id", "dataset", "protocol", "codes", "direction", "ahi_ref", "ahi_hat", "explanation", "night_file"],
+                        "properties": {"record_id": {"type": "string"}, "dataset": {"type": "string"},
+                                       "protocol": {"type": "string"},
+                                       "codes": {"type": "array", "items": {"enum": ["F1", "F2", "F3", "F4"]}},
+                                       "direction": {"enum": ["false_reassurance", "false_alarm", null]},
+                                       "ahi_ref": {"type": ["number", "null"]}, "ahi_hat": {"type": ["number", "null"]},
+                                       "explanation": {"type": "string"},
+                                       "night_file": {"type": ["string", "null"]}}}}
+  }
+}

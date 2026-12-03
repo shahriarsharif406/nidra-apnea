@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "leakage.schema.json",
+  "title": "demo/data/leakage.json — leaky vs honest evaluation",
+  "type": "object",
+  "required": ["envelope", "protocols", "gaps", "n_records", "n_minutes", "n_subject_groups"],
+  "properties": {
+    "envelope": {"$ref": "envelope.schema.json"},
+    "n_records": {"type": "integer"},
+    "n_minutes": {"type": "integer"},
+    "n_subject_groups": {"type": "integer"},
+    "protocols": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "name", "leaks", "why", "metrics"],
+                "properties": {
+                  "id": {"enum": ["L1", "L2", "H1", "H1_record"]},
+                  "name": {"type": "string"},
+                  "leaks": {"type": "boolean"},
+                  "why": {"type": "string", "description": "one sentence, shown in the UI"},
+                  "metrics": {"type": "object", "required": ["auroc", "accuracy", "sensitivity", "specificity"],
+                              "additionalProperties": {"$ref": "ci.schema.json"}}}}
+    },
+    "gaps": {
+      "type": "array",
+      "items": {"type": "object", "required": ["from", "to", "metric", "ci"],
+                "properties": {"from": {"type": "string"}, "to": {"type": "string"}, "metric": {"type": "string"},
+                               "ci": {"$ref": "ci.schema.json"}}}
+    }
+  }
+}
