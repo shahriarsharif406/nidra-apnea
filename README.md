@@ -2,7 +2,7 @@
 
 > Research prototype for screening/triage. **Not a diagnosis and not a medical device.**
 
-**Live demo:** TODO(link — GitHub Pages) · **Video:** TODO(YouTube link) · **Protocol frozen at commit:** `013e953` (deviations D-1…D-10 listed in `EVAL_PROTOCOL.md`) · **Results from commit:** `3af08b0`
+**Live demo:** https://shahriarsharif406.github.io/nidra-apnea/ · **Video:** TODO(YouTube link) · **Protocol frozen at commit:** `013e953` (deviations D-1…D-10 listed in `EVAL_PROTOCOL.md`) · **Results from commit:** `3af08b0`
 
 ## What it does
 Sleep apnea affects an estimated 936 million adults aged 30–69 (Benjafield et al., Lancet Respir Med 2019),
