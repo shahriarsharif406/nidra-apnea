@@ -195,3 +195,13 @@ skeleton left open or technical substitutions):
   logs a warning. The 0.97 threshold itself is unchanged.
 - D-6 `data_verification.json` envelope says `synthetic` unless both PhysioNet roots are stamped.
 - D-7 Synthetic `additional-information.txt` layout and `_respevt/_stage` layouts are assumptions (U2, U5, U6).
+- D-8 (2026-12-03, before any real model run; real-data U7 result) Subject grouping: the ECG-template rule
+  (r >= 0.97) is DISABLED (template_r = 1.01). On real data the within-suspected-subject template r ranged
+  0.50-0.996 while unrelated pairs had a median r of 0.87, so r does not separate same-subject pairs. Grouping now
+  uses (a) the literature group {x07,a05,a10,a20} (a20's template r to x07 is only 0.50; kept as conservative merge
+  because its age/sex/height/weight are identical) and (b) EXACT equality of age, sex, height and weight
+  (tolerances 0). Both are inferences, not ground truth. Sensitivity with every record its own group is reported.
+- D-9 PhysioNet lists x01-x35.apn on the project page but omits them from SHA256SUMS.txt; they are fetched
+  without a published checksum, hashes recorded in data/apnea-ecg/UNLISTED_SHA256.txt and bound into the stamp.
+- D-10 UCDDB RECORDS lists file names, not ids; parsers reduce to ids. U1-U6 PASS on real data; U7 FAILS as worded
+  (templates do not agree) and is handled by D-8.

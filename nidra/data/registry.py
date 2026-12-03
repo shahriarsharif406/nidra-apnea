@@ -71,6 +71,18 @@ def _verify_folder(root_str: str, _stamp_mtime: int, _sums_mtime: int) -> bool:
         parts = line.strip().split(None, 1)
         if len(parts) == 2 and len(parts[0]) == 64:
             listed[parts[1].lstrip("*").strip()] = parts[0].lower()
+    # Files PhysioNet omits from SHA256SUMS.txt (x01-x35.apn): hashed by download_data.py into UNLISTED_SHA256.txt,
+    # whose own hash is bound into the stamp so a hand-edited manifest does not verify.
+    um = root / "UNLISTED_SHA256.txt"
+    if um.exists():
+        um_text = um.read_text(encoding="utf-8")
+        if meta.get("unlisted_sha256_sha256") != hashlib.sha256(um_text.encode("utf-8")).hexdigest():
+            log.error("%s: UNLISTED_SHA256.txt does not match the stamp", root)
+            return False
+        for line in um_text.splitlines():
+            parts = line.strip().split(None, 1)
+            if len(parts) == 2 and len(parts[0]) == 64 and not line.startswith("#"):
+                listed.setdefault(parts[1].strip(), parts[0].lower())
     data_files = sorted({p for pat in _DATA_PATTERNS for p in root.glob(pat) if p.is_file()})
     if not data_files:
         return False

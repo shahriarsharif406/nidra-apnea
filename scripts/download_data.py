@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import re
 import json
 import logging
 import os
@@ -122,12 +123,15 @@ def wanted_files(dataset: str, records: list[str], sums: dict[str, str]) -> list
         wanted = ["RECORDS", "additional-information.txt"]
         wanted += [f"{r}{ext}" for r in ids for ext in (".hea", ".dat", ".apn")]
     elif dataset == "ucddb":
-        ids = sorted(records)
+        # RECORDS lists file names (ucddb002.rec, ucddb002_lifecard.edf, ...), not bare ids: reduce to record ids.
+        ids = sorted({m.group(0) for r in records if (m := re.match(r"ucddb\d+", r))})
         wanted = ["RECORDS"] + sorted(p for p in sums if Path(p).name.startswith("SubjectDetails"))
         wanted += [f"{r}{suffix}" for r in ids for suffix in (".rec", "_respevt.txt", "_stage.txt")]
     else:
         raise ValueError(f"unknown dataset {dataset!r}")
-    return [p for p in wanted if p in sums]
+    # PhysioNet lists x01-x35.apn (test-set labels) on the project page but omits them from SHA256SUMS.txt;
+    # they are fetched without a published checksum and their own hashes are recorded (see download()).
+    return [p for p in wanted if p in sums or (dataset == "apnea-ecg" and p.startswith("x") and p.endswith(".apn"))]
 
 
 def sha256_file(path: Path) -> str:
@@ -186,7 +190,16 @@ def download(dataset: str, out_dir: str, base_url: str | None = None) -> int:
         _write_stamp(out, dataset, base, len(files), sums_sha, ok=False, problems=problems)
         print(f"CHECKSUM FAILURE ({dataset}): {problems}", file=sys.stderr)
         return 2
+    unlisted = sorted(f for f in files if f not in sums)
+    if unlisted:
+        (out / "UNLISTED_SHA256.txt").write_text(
+            "# files fetched although absent from SHA256SUMS.txt (no published checksum); hashes as downloaded\n"
+            + "".join(f"{sha256_file(out / f)}  {f}\n" for f in unlisted), encoding="utf-8")
     _write_stamp(out, dataset, base, len(files), sums_sha, ok=True)
+    if unlisted:
+        st = json.loads(stamp.read_text())
+        st["unlisted_sha256_sha256"] = hashlib.sha256((out / "UNLISTED_SHA256.txt").read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+        stamp.write_text(json.dumps(st, indent=1), encoding="utf-8")
     print(f"{dataset}: {len(files)} files verified against SHA256SUMS.txt -> {stamp}")
     return 0
 

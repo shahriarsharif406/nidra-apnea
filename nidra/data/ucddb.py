@@ -45,7 +45,9 @@ def list_records(root: str | Path) -> list[str]:
     rec_file = root / "RECORDS"
     if not rec_file.exists():
         raise FileNotFoundError(f"{rec_file} missing - run scripts/download_data.py --dataset ucddb")
-    ids = [ln.strip() for ln in rec_file.read_text().splitlines() if ln.strip()]
+    # RECORDS lists file names (ucddb002.rec, ucddb002_lifecard.edf, ...), so reduce each line to its record id.
+    import re
+    ids = sorted({m.group(0) for ln in rec_file.read_text().splitlines() if (m := re.match(r"ucddb\d+", ln.strip()))})
     ok = [i for i in ids if all((root / f).exists() for f in (f"{i}.rec", f"{i}_respevt.txt", f"{i}_stage.txt"))]
     return sorted(ok)
 
