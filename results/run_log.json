@@ -8,12 +8,12 @@
   ],
   "data_source": "physionet",
   "protocol": null,
-  "git_commit": "3af08b0cd8f078725e447467e78b49d69bb7e48a",
+  "git_commit": "d1c8502bb9c76562a790c52736fc47f4ca423acc",
   "git_dirty": true,
   "seed": 20261204,
   "config_hash": "3ad70f37997fd938f3d24b2957874e56f262b2a6a435a721f41020af0732fe16",
   "config_path": "configs/default.yaml",
-  "created_utc": "2026-12-03T16:42:51Z",
+  "created_utc": "2026-12-03T16:58:23Z",
   "python": "3.13.18",
   "packages": {
    "numpy": "2.5.3",
@@ -31,33 +31,17 @@
   "argv": [
    "/home/claude/nidra-apnea/nidra/run_all.py",
    "--config",
-   "configs/default.yaml"
+   "configs/default.yaml",
+   "--stages",
+   "demo"
   ],
   "stages": [
-   "verify",
-   "features",
-   "subjects",
-   "leakage",
-   "models",
-   "external",
-   "failures",
-   "figures",
-   "report",
    "demo"
   ],
   "timings_s": {
-   "verify": 16.23,
-   "features": 0.27,
-   "subjects": 2.57,
-   "leakage": 420.37,
-   "models": 412.98,
-   "external": 31.61,
-   "failures": 0.03,
-   "figures": 2.2,
-   "report": 0.0,
-   "demo": 33.14
+   "demo": 72.6
   },
-  "total_s": 919.4,
+  "total_s": 72.6,
   "exit_code": 0
  }
 }

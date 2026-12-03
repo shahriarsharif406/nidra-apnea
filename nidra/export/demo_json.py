@@ -294,7 +294,7 @@ def _manifest(env: dict[str, Any], leak: dict[str, Any], ext: dict[str, Any], mo
     gap = leak["gaps"].get("L1-H1", {}).get("auroc")
     criteria = {**models.get("criteria", {}), **ext.get("criteria", {})}
     return {
-        "envelope": env, "synthetic_watermark": synthetic, "protocol_commit": protocol_commit(),
+        "envelope": env, "synthetic_watermark": synthetic, "protocol_commit": "013e953 (first frozen; deviations D-1..D-10 appended later in EVAL_PROTOCOL.md)",
         "headline": {
             "auroc_L1": _ci(prot["L1"]["metrics"]["exclude"]["auroc"]),
             "auroc_L2": _ci(prot["L2"]["metrics"]["exclude"]["auroc"]) if "L2" in prot else None,
@@ -312,5 +312,5 @@ def _manifest(env: dict[str, Any], leak: dict[str, Any], ext: dict[str, Any], mo
             "PhysioNet Apnea-ECG Database: Penzel T, Moody GB, Mark RG, Goldberger AL, Peter JH. Computers in "
             "Cardiology 2000;27:255-258. ODC-By 1.0",
             "PhysioNet St. Vincent's University Hospital / University College Dublin Sleep Apnea Database (UCDDB); "
-            "licence as stated on its PhysioNet project page (to be confirmed by the author)",
+            "ODC-By 1.0; database DOI 10.13026/C26C7D",
             "Goldberger AL et al. PhysioBank, PhysioToolkit, and PhysioNet. Circulation 2000;101(23):e215-e220"]}
